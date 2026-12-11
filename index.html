@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOLOCHAIN COMMAND CENTER 9.0</title>
+<style>
+:root{
+  --bg:#0d2226;
+  --panel:#16363c;
+  --panel2:#1c4249;
+  --line:#2f5a61;
+  --txt:#f0fbf9;
+  --muted:#9bb8b7;
+  --cyan:#5ce0d0;
+  --lime:#b8f07a;
+  --red:#ff8a90;
+  --amber:#f0c674;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 75% -15%,#2a5a60 0,transparent 48%),var(--bg);
+  color:var(--txt);
+  font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial;
+  min-height:100vh;
+}
+
+/* Top ticker */
+.top-news{
+  height:40px;
+  background:#122c31;
+  border-bottom:1px solid #1a353c;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 clamp(12px,3vw,36px);
+  overflow:hidden;
+  position:relative;
+  z-index:10;
+}
+.top-news-label{
+  font-size:10px;
+  letter-spacing:.14em;
+  font-weight:800;
+  color:var(--cyan);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.top-news-label span{color:var(--lime);margin-left:6px;font-size:9px}
+.ticker-window{overflow:hidden;white-space:nowrap;flex:1;min-width:0}
+.ticker-track{
+  display:inline-flex;
+  align-items:center;
+  gap:32px;
+  white-space:nowrap;
+  animation:tickerMove 90s linear infinite;
+}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-track a{
+  font-size:12px;
+  color:#d5e8e7;
+  text-decoration:none;
+}
+.ticker-track a:hover{color:var(--cyan)}
+.ticker-track a:before{
+  content:"◆";
+  font-size:7px;
+  color:var(--lime);
+  margin-right:8px;
+}
+@keyframes tickerMove{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+header{
+  padding:22px clamp(16px,4vw,48px) 18px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.brand{display:flex;gap:12px;align-items:center}
+.mark{
+  width:44px;height:44px;
+  border:1px solid var(--cyan);
+  border-radius:13px;
+  display:grid;place-items:center;
+  color:var(--cyan);
+  font-size:22px;
+  box-shadow:0 0 20px #52e0d018;
+}
+h1{
+  font-size:clamp(18px,2.8vw,26px);
+  letter-spacing:.12em;
+  margin:0;
+  font-weight:800;
+}
+.sub{color:var(--muted);font-size:11px;letter-spacing:.16em;margin-top:2px}
+.status{
+  color:var(--lime);
+  font-size:11px;
+  letter-spacing:.1em;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.status .dot{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 8px var(--lime);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.45}
+}
+
+.wrap{max-width:1480px;margin:auto;padding:20px clamp(12px,3vw,36px) 48px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.panel{
+  background:linear-gradient(150deg,#1d454bee,#152e34ee);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px 18px;
+  box-shadow:0 10px 28px #0004;
+  min-width:0;
+}
+.span8{grid-column:span 8}
+.span4{grid-column:span 4}
+.span12{grid-column:span 12}
+.span6{grid-column:span 6}
+
+.panelhead{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+.eyebrow{
+  color:var(--cyan);
+  font-size:10px;
+  letter-spacing:.16em;
+  font-weight:700;
+}
+.panel h2{font-size:15px;margin:2px 0 0;font-weight:700}
+.muted{color:var(--muted)}
+.price{
+  font-size:clamp(28px,4vw,40px);
+  font-weight:750;
+  letter-spacing:-.03em;
+  margin:4px 0 2px;
+  font-variant-numeric:tabular-nums;
+}
+.change{font-size:13px;font-weight:500}
+.metrics{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
+.metric small{display:block;color:var(--muted);font-size:10px;letter-spacing:.04em}
+.metric b{font-size:13px;font-variant-numeric:tabular-nums}
+
+button,.chip{
+  background:#234a52;
+  border:1px solid #3d6b72;
+  color:var(--txt);
+  padding:7px 11px;
+  border-radius:8px;
+  cursor:pointer;
+  font:inherit;
+  font-size:12px;
+  transition:border-color .15s,color .15s,background .15s;
+}
+button:hover,.chip:hover,.chip.active{
+  border-color:var(--cyan);
+  color:var(--cyan);
+  background:#16353c;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.periods{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0 6px}
+canvas{width:100%;height:240px;display:block;border-radius:8px}
+
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:11px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  text-decoration:none;
+  color:var(--txt);
+  background:#17353b;
+  gap:8px;
+  transition:border-color .15s,transform .12s;
+}
+.link:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.link strong{display:block;font-size:12px}
+.link small{color:var(--muted);font-size:10px}
+.arrow{color:var(--cyan);flex-shrink:0}
+
+.news-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.newslist{
+  display:grid;
+  gap:9px;
+  max-height:520px;
+  overflow:auto;
+  padding-right:4px;
+}
+.story{
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#16353b;
+}
+.story a{color:var(--txt);text-decoration:none;font-weight:600;font-size:13px}
+.story a:hover{color:var(--cyan)}
+.story p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.4}
+.tag{
+  display:inline-block;
+  color:var(--cyan);
+  font-size:9px;
+  letter-spacing:.1em;
+  margin-bottom:4px;
+  font-weight:600;
+}
+
+.note{
+  font-size:12px;
+  color:var(--muted);
+  border-left:3px solid var(--amber);
+  padding:9px 12px;
+  background:#2a3f3a;
+  border-radius:0 8px 8px 0;
+  margin:10px 0;
+}
+.note b{color:var(--txt)}
+
+footer{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:16px;
+  text-align:center;
+  letter-spacing:.04em;
+}
+
+input,select{
+  background:#142e33;
+  color:var(--txt);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:8px 10px;
+  font:inherit;
+  font-size:12px;
+}
+input:focus,select:focus{
+  outline:none;
+  border-color:var(--cyan);
+}
+label{font-size:11px;color:var(--muted)}
+
+.tracker-crop{
+  height:180px;
+  overflow:hidden;
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#060f12;
+}
+.tracker-crop iframe{
+  position:absolute;
+  top:-340px;
+  left:0;
+  width:100%;
+  height:1200px;
+  border:0;
+  background:#060f12;
+}
+
+.alert-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:8px 11px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#16353b;
+  margin-bottom:6px;
+  font-size:12px;
+}
+.alert-item .remove{
+  padding:4px 8px;
+  font-size:11px;
+}
+
+.status-bar{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  align-items:center;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:8px;
+}
+.status-bar .ok{color:var(--lime)}
+.status-bar .err{color:var(--red)}
+
+@media(max-width:900px){
+  .span8,.span4,.span6{grid-column:span 12}
+  .links{grid-template-columns:1fr}
+  .newslist{max-height:none}
+  .tracker-crop{height:160px}
+}
+</style>
+</head>
+<body>
+
+<div class="top-news">
+  <div class="top-news-label">LIVE <span>HOT</span></div>
+  <div class="ticker-window">
+    <div class="ticker-track" id="tickerTrack">
+      <a href="https://holo.host/resources/safety-reminders-holofuel-launch-hot-swap/" target="_blank" rel="noopener">Official security notice · HOT ↔ HoloFuel migration</a>
+      <a href="https://blog.holochain.org/" target="_blank" rel="noopener">Holochain Blog · latest developer updates</a>
+      <a href="https://holo.host/blog/" target="_blank" rel="noopener">Holo Hosting Blog · HoloFuel & hosting</a>
+      <a href="https://netzero.zone" target="_blank" rel="noopener">Net Zero · HoloFuel platform</a>
+      <a href="https://www.holochain.org/roadmap/" target="_blank" rel="noopener">Holochain Roadmap · releases & progress</a>
+      <a href="https://conortttttt.github.io/holo-unyt-tracker/" target="_blank" rel="noopener">Community HOT bridge tracker</a>
+      <!-- duplicate for seamless loop -->
+      <a href="https://holo.host/resources/safety-reminders-holofuel-launch-hot-swap/" target="_blank" rel="noopener">Official security notice · HOT ↔ HoloFuel migration</a>
+      <a href="https://blog.holochain.org/" target="_blank" rel="noopener">Holochain Blog · latest developer updates</a>
+      <a href="https://holo.host/blog/" target="_blank" rel="noopener">Holo Hosting Blog · HoloFuel & hosting</a>
+      <a href="https://netzero.zone" target="_blank" rel="noopener">Net Zero · HoloFuel platform</a>
+      <a href="https://www.holochain.org/roadmap/" target="_blank" rel="noopener">Holochain Roadmap · releases & progress</a>
+      <a href="https://conortttttt.github.io/holo-unyt-tracker/" target="_blank" rel="noopener">Community HOT bridge tracker</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="mark">◈</div>
+    <div>
+      <h1>HOLOCHAIN COMMAND CENTER <span style="color:var(--cyan);font-size:11px;letter-spacing:.08em">9.0</span></h1>
+      <div class="sub">HOLO · HOT · HOLOFUEL · P2P ECOSYSTEM</div>
+    </div>
+  </div>
+  <div class="status">
+    <span class="dot"></span>
+    PERSONAL DASHBOARD
+    <span id="clock" style="color:var(--muted)"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- PRICE PANEL -->
+    <section class="panel span8">
+      <div class="panelhead">
+        <div>
+          <div class="eyebrow">MARKET WATCH / ERC-20</div>
+          <h2>Holo Token (HOT) · Spot Price</h2>
+        </div>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <label for="currency">Currency</label>
+          <select id="currency" aria-label="Select price currency">
+            <option value="eur" selected>EUR (€)</option>
+            <option value="usd">USD ($)</option>
+            <option value="btc">BTC (₿)</option>
+          </select>
+          <button id="refreshPrice" type="button">↻ Refresh</button>
+        </div>
+      </div>
+
+      <div class="price" id="price">Loading…</div>
+      <div class="change" id="change">Holo Token HOT · not HoloFuel</div>
+
+      <div class="periods">
+        <button class="chip" data-days="1">24h</button>
+        <button class="chip" data-days="7">7d</button>
+        <button class="chip active" data-days="30">30d</button>
+        <button class="chip" data-days="90">90d</button>
+        <button class="chip" data-days="365">1y</button>
+      </div>
+
+      <canvas id="chart" aria-label="HOT price chart"></canvas>
+
+      <div class="metrics">
+        <div class="metric"><small>MARKET CAP</small><b id="cap">—</b></div>
+        <div class="metric"><small>24H VOLUME</small><b id="volume">—</b></div>
+        <div class="metric"><small>LAST UPDATED</small><b id="updated">—</b></div>
+        <div class="metric"><small>SOURCE</small><b id="source">—</b></div>
+      </div>
+
+      <p class="muted" style="font-size:10px;margin:12px 0 0;line-height:1.45">
+        Asset: Holo Token (HOT), Ethereum ERC-20 ·
+        <a href="https://www.coingecko.com/en/coins/holo" target="_blank" rel="noopener" style="color:var(--cyan)">CoinGecko</a> ·
+        <a href="https://coinpaprika.com/coin/hot-holo/" target="_blank" rel="noopener" style="color:var(--cyan)">CoinPaprika</a>.
+        This is the exchange price of HOT, not a HoloFuel rate. Market information only — not investment advice.
+      </p>
+    </section>
+
+    <!-- QUICK LINKS -->
+    <section class="panel span4">
+      <div class="panelhead">
+        <div>
+          <div class="eyebrow">ECOSYSTEM ACCESS</div>
+          <h2>Quick Links</h2>
+        </div>
+      </div>
+      <div class="links">
+        <a class="link" href="https://conortttttt.github.io/holo-unyt-tracker/" target="_blank" rel="noopener"><span><strong>Holo / Unyt Tracker</strong><small>Community bridge status</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://netzero.zone" target="_blank" rel="noopener"><span><strong>Net Zero</strong><small>HoloFuel & platform</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://www.rainlang.xyz" target="_blank" rel="noopener"><span><strong>Rainlang</strong><small>Programmable finance</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://unyt.co" target="_blank" rel="noopener"><span><strong>Unyt</strong><small>Accounting & payments</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://www.holochain.org" target="_blank" rel="noopener"><span><strong>Holochain</strong><small>Official technology</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://ioen.tech/" target="_blank" rel="noopener"><span><strong>IOEN</strong><small>Internet of Energy</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://neighbourhoods.network/nht/" target="_blank" rel="noopener"><span><strong>NHT / Neighbourhoods</strong><small>Token & community</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://holoventures.io/" target="_blank" rel="noopener"><span><strong>Holo Ventures</strong><small>Venture studio</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://holo.host" target="_blank" rel="noopener"><span><strong>Holo Hosting</strong><small>HoloFuel & hosting</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://blog.holochain.org/posts/" target="_blank" rel="noopener"><span><strong>Holochain Blog</strong><small>Official updates</small></span><span class="arrow">↗</span></a>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="panel span6" id="portfolioPanel">
+      <div class="eyebrow">MY HOT PORTFOLIO</div>
+      <h2>Portfolio Tracker</h2>
+      <p class="muted" style="font-size:11px;margin:5px 0 11px">Enter your HOT balance. Saved only in this browser (localStorage).</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+        <label style="flex:1;min-width:150px">HOT holdings
+          <input id="hotHoldings" type="number" min="0" step="any" placeholder="e.g. 250000" style="display:block;width:100%;margin-top:4px">
+        </label>
+        <button id="savePortfolio" type="button">Save</button>
+        <button id="clearPortfolio" type="button" class="chip">Clear</button>
+      </div>
+      <div class="metrics" style="margin-top:13px">
+        <div class="metric"><small>ESTIMATED VALUE</small><b id="portfolioValue">—</b></div>
+        <div class="metric"><small>HOT BALANCE</small><b id="portfolioBalance">0 HOT</b></div>
+      </div>
+      <p id="portfolioStatus" class="muted" style="font-size:10px;margin:8px 0 0">No balance saved yet.</p>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="panel span6" id="alertsPanel">
+      <div class="eyebrow">PRICE WATCH</div>
+      <h2>HOT Price Alerts</h2>
+      <p class="muted" style="font-size:11px;margin:5px 0 11px">Alerts are checked while this page is open. Browser notifications optional.</p>
+      <div style="display:flex;gap:7px;align-items:end;flex-wrap:wrap">
+        <label>When price
+          <select id="alertDirection" style="display:block;margin-top:4px">
+            <option value="above">rises above</option>
+            <option value="below">falls below</option>
+          </select>
+        </label>
+        <label style="flex:1;min-width:110px">Target (<span id="alertCurrencyLabel">EUR</span>)
+          <input id="alertTarget" type="number" min="0" step="any" placeholder="Target price" style="display:block;width:100%;margin-top:4px">
+        </label>
+        <button id="saveAlert" type="button">Set Alert</button>
+      </div>
+      <div id="alertList" style="margin-top:10px"></div>
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px">
+        <button id="enableNotifications" type="button" class="chip">Enable Notifications</button>
+        <span id="alertStatus" class="muted" style="font-size:10px">In-page alerts work while open.</span>
+      </div>
+    </section>
+
+    <!-- BRIDGE TRACKER -->
+    <section class="panel span4" id="trackerPanel">
+      <div class="panelhead" style="margin-bottom:8px">
+        <div>
+          <div class="eyebrow">HOT BRIDGE / LIVE</div>
+          <h2>Currently Locked</h2>
+        </div>
+        <a class="chip" href="https://conortttttt.github.io/holo-unyt-tracker/" target="_blank" rel="noopener" style="text-decoration:none">Full Tracker ↗</a>
+      </div>
+      <div class="tracker-crop">
+        <iframe id="trackerFrame" src="https://conortttttt.github.io/holo-unyt-tracker/" title="HOLO / Unyt CURRENTLY LOCKED status" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="news-tools" style="margin-top:8px;justify-content:space-between">
+        <span class="muted" style="font-size:10px">On-chain HOT in bridge vault</span>
+        <button id="reloadTracker" type="button">↻ Refresh</button>
+      </div>
+      <p class="muted" style="font-size:10px;margin:6px 0 0">If the embed is blocked or layout changes, open the full tracker.</p>
+    </section>
+
+    <!-- NEWS -->
+    <section class="panel span8">
+      <div class="panelhead">
+        <div>
+          <div class="eyebrow">SIGNAL FEED</div>
+          <h2>News & Developments</h2>
+        </div>
+        <div class="news-tools">
+          <input id="search" placeholder="Search news…" style="min-width:140px">
+          <button id="refreshNews" type="button">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="news-tools" style="margin-bottom:11px">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="holochain">Holochain</button>
+        <button class="chip" data-filter="holo">Holo / HoloFuel</button>
+        <button class="chip" data-filter="hot">HOT Price</button>
+        <button class="chip" data-filter="rainlang">Rainlang</button>
+        <button class="chip" data-filter="unyt">Unyt / Net Zero</button>
+        <button class="chip" data-filter="ventures">Holo Ventures</button>
+        <button class="chip" data-filter="ioen">IOEN</button>
+      </div>
+      <div class="newslist" id="news"><div class="story">Loading news…</div></div>
+      <p class="muted" style="font-size:10px;margin:8px 0 0">Public RSS via proxy. If feeds fail, official project pages are shown as fallbacks.</p>
+    </section>
+
+    <!-- OFFICIAL CHANNELS -->
+    <section class="panel span6">
+      <div class="eyebrow">OFFICIAL CHANNELS</div>
+      <h2>Information Sources</h2>
+      <div class="links" style="margin-top:11px">
+        <a class="link" href="https://holo.host/blog/" target="_blank" rel="noopener"><span><strong>Holo Hosting Blog</strong><small>HoloFuel, hosting, migration</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://blog.holochain.org/" target="_blank" rel="noopener"><span><strong>Holochain Blog</strong><small>Technology & developer pulse</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://www.holochain.org/roadmap/" target="_blank" rel="noopener"><span><strong>Holochain Roadmap</strong><small>Releases & progress</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://holoventures.io/" target="_blank" rel="noopener"><span><strong>Holo Ventures</strong><small>Organisation & updates</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://www.ioen.tech/" target="_blank" rel="noopener"><span><strong>IOEN</strong><small>Energy verification</small></span><span class="arrow">↗</span></a>
+        <a class="link" href="https://netzero.zone/terms" target="_blank" rel="noopener"><span><strong>Net Zero Terms</strong><small>Read before transactions</small></span><span class="arrow">↗</span></a>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="panel span6">
+      <div class="eyebrow">SECURITY · IMPORTANT</div>
+      <h2>HoloFuel & HOT</h2>
+      <p class="muted" style="font-size:12px;margin:6px 0 0">
+        The HOT-to-HoloFuel migration opened on 1 November 2026. The swap is voluntary.
+        Always verify official instructions before signing or moving tokens.
+      </p>
+      <div class="note">
+        Official domains only: <b>netzero.zone</b>, <b>holo.host</b>, <b>holochain.org</b>, <b>unyt.co</b>.
+        Never share seed phrase, private key or password. No team member will ask for them.
+      </div>
+      <p style="margin:0">
+        <a href="https://holo.host/resources/safety-reminders-holofuel-launch-hot-swap/" target="_blank" rel="noopener" style="color:var(--cyan);font-size:12px">Read the official security notice ↗</a>
+      </p>
+    </section>
+
+  </div>
+  <footer>HOLOCHAIN COMMAND CENTER · Single local HTML file · Internet required for live data · v9.0</footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+let days = 30;
+let filter = 'all';
+let items = [];
+let currency = 'eur';
+let lastPrice = NaN;
+
+const currencyNames = { eur: 'EUR', usd: 'USD', btc: 'BTC' };
+
+function money(n) {
+  if (!Number.isFinite(Number(n))) return '—';
+  const v = Number(n);
+  if (currency === 'btc') {
+    return new Intl.NumberFormat('en-US', {
+      maximumFractionDigits: 10,
+      minimumFractionDigits: 0
+    }).format(v) + ' BTC';
+  }
+  return new Intl.NumberFormat(currency === 'eur' ? 'en-IE' : 'en-US', {
+    style: 'currency',
+    currency: currency.toUpperCase(),
+    maximumSignificantDigits: 6
+  }).format(v);
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+  );
+}
+
+function draw(data) {
+  const c = $('#chart');
+  const r = c.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  c.width = r.width * dpr;
+  c.height = 240 * dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const w = r.width;
+  const h = 240;
+  const p = 16;
+  ctx.clearRect(0, 0, w, h);
+
+  if (!data || data.length < 2) {
+    ctx.fillStyle = '#7a9a9c';
+    ctx.font = '12px system-ui';
+    ctx.fillText('No price history available', p, 32);
+    return;
+  }
+
+  const vals = data.map(a => a[1]);
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const range = max - min || 1;
+
+  // grid
+  ctx.strokeStyle = '#1c3a40';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 4; i++) {
+    const y = p + i * (h - 2 * p) / 3;
+    ctx.beginPath();
+    ctx.moveTo(p, y);
+    ctx.lineTo(w - p, y);
+    ctx.stroke();
+  }
+
+  const pts = data.map((a, i) => ({
+    x: p + i * (w - 2 * p) / (data.length - 1),
+    y: h - p - (a[1] - min) / range * (h - 2 * p)
+  }));
+
+  // fill
+  const grad = ctx.createLinearGradient(0, p, 0, h);
+  grad.addColorStop(0, '#52e0d033');
+  grad.addColorStop(1, '#52e0d000');
+  ctx.beginPath();
+  pts.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y));
+  ctx.lineTo(pts.at(-1).x, h - p);
+  ctx.lineTo(pts[0].x, h - p);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // line
+  ctx.beginPath();
+  pts.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y));
+  ctx.strokeStyle = '#52e0d0';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // labels
+  ctx.fillStyle = '#8ba6a9';
+  ctx.font = '10px system-ui';
+  ctx.fillText(money(max), p, 11);
+  ctx.fillText(money(min), p, h - 4);
+}
+
+async function jsonFetch(url) {
+  const r = await fetch(url, { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+/* ── Portfolio ── */
+let hotBalance = Number(localStorage.getItem('holo_hot_balance') || 0);
+let priceAlerts = [];
+try {
+  priceAlerts = JSON.parse(localStorage.getItem('holo_hot_alerts') || '[]');
+} catch (e) {
+  priceAlerts = [];
+}
+
+function savePortfolio() {
+  const n = Number($('#hotHoldings').value);
+  if (!Number.isFinite(n) || n < 0) {
+    $('#portfolioStatus').textContent = 'Enter a valid non-negative HOT balance.';
+    return;
+  }
+  hotBalance = n;
+  localStorage.setItem('holo_hot_balance', String(n));
+  renderPortfolio(lastPrice);
+  $('#portfolioStatus').textContent = 'Holdings saved in this browser.';
+}
+
+function clearPortfolio() {
+  hotBalance = 0;
+  localStorage.removeItem('holo_hot_balance');
+  $('#hotHoldings').value = '';
+  renderPortfolio(lastPrice);
+  $('#portfolioStatus').textContent = 'Balance cleared.';
+}
+
+function renderPortfolio(price) {
+  $('#hotHoldings').value = hotBalance ? String(hotBalance) : '';
+  $('#portfolioBalance').textContent =
+    new Intl.NumberFormat('en-US', { maximumFractionDigits: 8 }).format(hotBalance) + ' HOT';
+  $('#portfolioValue').textContent =
+    Number.isFinite(price) ? money(hotBalance * price) : 'Waiting for live price…';
+}
+
+/* ── Alerts ── */
+function renderAlerts() {
+  $('#alertCurrencyLabel').textContent = currencyNames[currency];
+  if (!priceAlerts.length) {
+    $('#alertList').innerHTML = '<p class="muted" style="font-size:11px;margin:0">No active price alerts.</p>';
+    return;
+  }
+  $('#alertList').innerHTML = priceAlerts.map((a, i) =>
+    `<div class="alert-item">
+      <span>Alert ${a.direction === 'above' ? 'above' : 'below'} <b>${esc(String(a.target))} ${esc(a.currency.toUpperCase())}</b></span>
+      <button class="chip remove" data-remove-alert="${i}" type="button">Remove</button>
+    </div>`
+  ).join('');
+  document.querySelectorAll('[data-remove-alert]').forEach(b => {
+    b.onclick = () => {
+      priceAlerts.splice(Number(b.dataset.removeAlert), 1);
+      localStorage.setItem('holo_hot_alerts', JSON.stringify(priceAlerts));
+      renderAlerts();
+    };
+  });
+}
+
+function setPriceAlert() {
+  const target = Number($('#alertTarget').value);
+  if (!Number.isFinite(target) || target <= 0) {
+    $('#alertStatus').textContent = 'Enter a target price greater than zero.';
+    return;
+  }
+  priceAlerts.push({
+    direction: $('#alertDirection').value,
+    target,
+    currency,
+    created: Date.now()
+  });
+  localStorage.setItem('holo_hot_alerts', JSON.stringify(priceAlerts));
+  $('#alertTarget').value = '';
+  renderAlerts();
+  $('#alertStatus').textContent = `Alert saved for ${currencyNames[currency]}. Checked while this page is open.`;
+}
+
+function checkPriceAlerts(price) {
+  if (!Number.isFinite(price)) return;
+  const remaining = [];
+  for (const a of priceAlerts) {
+    if (a.currency !== currency) {
+      remaining.push(a);
+      continue;
+    }
+    const hit = a.direction === 'above' ? price >= a.target : price <= a.target;
+    if (hit) {
+      const msg = `HOT has ${a.direction === 'above' ? 'reached or exceeded' : 'fallen to or below'} ${a.target} ${a.currency.toUpperCase()}. Current: ${money(price)}.`;
+      $('#alertStatus').textContent = msg;
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('Holo HOT Price Alert', { body: msg });
+        } catch (e) {}
+      }
+    } else {
+      remaining.push(a);
+    }
+  }
+  if (remaining.length !== priceAlerts.length) {
+    priceAlerts = remaining;
+    localStorage.setItem('holo_hot_alerts', JSON.stringify(priceAlerts));
+    renderAlerts();
+  }
+}
+
+/* ── Price ── */
+async function loadPrice() {
+  const btn = $('#refreshPrice');
+  btn.disabled = true;
+  $('#price').textContent = 'Fetching…';
+  $('#change').textContent = `Holo Token (HOT) / ${currencyNames[currency]} · not HoloFuel`;
+  $('#change').style.color = 'var(--muted)';
+
+  try {
+    let priceData = null;
+    let historyData = null;
+    let source = 'CoinGecko';
+
+    try {
+      const [sp, hp] = await Promise.all([
+        jsonFetch(`https://api.coingecko.com/api/v3/simple/price?ids=holotoken&vs_currencies=eur,usd,btc&include_24hr_change=true&include_market_cap=true&include_24hr_vol=true`),
+        jsonFetch(`https://api.coingecko.com/api/v3/coins/holotoken/market_chart?vs_currency=${currency}&days=${days}`)
+      ]);
+      const coin = sp.holotoken;
+      if (!coin || !Number.isFinite(coin[currency])) throw new Error('HOT price missing');
+      priceData = {
+        price: coin[currency],
+        change: coin[currency + '_24h_change'],
+        cap: coin[currency + '_market_cap'],
+        vol: coin[currency + '_24h_vol']
+      };
+      historyData = hp.prices;
+    } catch (primary) {
+      source = 'CoinPaprika';
+      const t = await jsonFetch('https://api.coinpaprika.com/v1/tickers/hot-holo?quotes=EUR,USD,BTC');
+      const q = t.quotes?.[currency.toUpperCase()];
+      if (!q || !Number.isFinite(q.price)) throw primary;
+      priceData = {
+        price: q.price,
+        change: q.percent_change_24h,
+        cap: q.market_cap,
+        vol: q.volume_24h
+      };
+      try {
+        if (currency !== 'btc') {
+          const from = Math.floor(Date.now() / 1000 - days * 86400);
+          const to = Math.floor(Date.now() / 1000);
+          const hist = await jsonFetch(
+            `https://api.coinpaprika.com/v1/tickers/hot-holo/historical?start=${from}&end=${to}&interval=1d&quote=${currency}`
+          );
+          historyData = hist.map(v => [new Date(v.timestamp).getTime(), v.price]);
+        } else {
+          const hist = await jsonFetch(
+            `https://api.coingecko.com/api/v3/coins/holotoken/market_chart?vs_currency=btc&days=${days}`
+          );
+          historyData = hist.prices;
+        }
+      } catch (e) {
+        historyData = [];
+      }
+    }
+
+    lastPrice = priceData.price;
+    $('#price').textContent = money(priceData.price);
+    const ch = Number(priceData.change) || 0;
+    $('#change').textContent = `HOT / ${currencyNames[currency]} · ${ch >= 0 ? '+' : ''}${ch.toFixed(2)}% (24h)`;
+    $('#change').style.color = ch >= 0 ? 'var(--lime)' : 'var(--red)';
+    $('#cap').textContent = priceData.cap ? money(priceData.cap) : '—';
+    $('#volume').textContent = priceData.vol ? money(priceData.vol) : '—';
+    $('#updated').textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    $('#source').textContent = source;
+
+    renderPortfolio(priceData.price);
+    checkPriceAlerts(priceData.price);
+    renderAlerts();
+    draw(historyData || []);
+  } catch (e) {
+    lastPrice = NaN;
+    $('#price').textContent = 'Unavailable';
+    $('#change').textContent = `Live ${currencyNames[currency]} data temporarily unavailable. Try Refresh or open CoinGecko.`;
+    $('#change').style.color = 'var(--red)';
+    $('#cap').textContent = '—';
+    $('#volume').textContent = '—';
+    $('#updated').textContent = 'No connection';
+    $('#source').textContent = '—';
+    renderPortfolio(NaN);
+    draw([]);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ── News ── */
+const feeds = [
+  ['holochain', 'Holochain', 'https://news.google.com/rss/search?q=site%3Ablog.holochain.org&hl=en-US&gl=US&ceid=US:en'],
+  ['holo', 'Holo / HoloFuel', 'https://news.google.com/rss/search?q=site%3Aholo.host%2Fblog+OR+HoloFuel&hl=en-US&gl=US&ceid=US:en'],
+  ['hot', 'HOT Price', 'https://news.google.com/rss/search?q=Holo+HOT+token&hl=en-US&gl=US&ceid=US:en'],
+  ['rainlang', 'Rainlang', 'https://news.google.com/rss/search?q=Rainlang&hl=en-US&gl=US&ceid=US:en'],
+  ['unyt', 'Unyt / Net Zero', 'https://news.google.com/rss/search?q=Unyt+OR+%22Net+Zero%22+HoloFuel&hl=en-US&gl=US&ceid=US:en'],
+  ['ventures', 'Holo Ventures', 'https://news.google.com/rss/search?q=%22Holo+Ventures%22+OR+site%3Aholoventures.io&hl=en-US&gl=US&ceid=US:en'],
+  ['ioen', 'IOEN', 'https://news.google.com/rss/search?q=IOEN+OR+%22Internet+of+Energy+Network%22&hl=en-US&gl=US&ceid=US:en']
+];
+
+async function loadNews() {
+  const box = $('#news');
+  box.innerHTML = '<div class="story">Loading news…</div>';
+  let all = [];
+
+  for (const [key, label, url] of feeds) {
+    try {
+      const proxy = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(url);
+      const j = await fetch(proxy).then(r => r.json());
+      (j.items || []).slice(0, 6).forEach(a => {
+        all.push({
+          key,
+          label,
+          title: a.title,
+          link: a.link,
+          date: a.pubDate,
+          desc: (a.description || '').replace(/<[^>]*>/g, ' ').slice(0, 200)
+        });
+      });
+    } catch (e) {}
+  }
+
+  if (!all.length) {
+    all = [
+      {
+        key: 'ventures',
+        label: 'Holo Ventures',
+        title: 'Holochain Foundation Establishes Holo Ventures',
+        link: 'https://blog.holochain.org/holochain-foundation-establishes-holo-ventures-names-cameron-burgess-executive-director/',
+        date: 'Official · 30 Jul 2026',
+        desc: 'Official announcement establishing Holo Ventures to lead commercial activity across the Holochain ecosystem.'
+      },
+      {
+        key: 'ioen',
+        label: 'IOEN',
+        title: 'IOEN — Official Platform',
+        link: 'https://www.ioen.tech/',
+        date: 'Official source',
+        desc: 'Renewable energy verification, digital MRV and IOEN infrastructure.'
+      },
+      {
+        key: 'holochain',
+        label: 'Holochain',
+        title: 'Holochain Blog — Latest Posts',
+        link: 'https://blog.holochain.org/posts/',
+        date: 'Official source',
+        desc: 'Developer Pulse, releases and ecosystem updates.'
+      },
+      {
+        key: 'holo',
+        label: 'Holo / HoloFuel',
+        title: 'Holo Hosting Blog',
+        link: 'https://holo.host/blog/',
+        date: 'Official source',
+        desc: 'Official updates about HoloFuel, hosting and the ecosystem.'
+      }
+    ];
+  }
+
+  items = all.sort((a, b) => {
+    const da = Date.parse(a.date) || 0;
+    const db = Date.parse(b.date) || 0;
+    return db - da;
+  });
+  renderNews();
+}
+
+function renderNews() {
+  const q = $('#search').value.toLowerCase();
+  const a = items.filter(i =>
+    (filter === 'all' || i.key === filter) &&
+    (`${i.title} ${i.desc} ${i.label}`).toLowerCase().includes(q)
+  );
+  $('#news').innerHTML = a.length
+    ? a.map(i =>
+        `<article class="story">
+          <span class="tag">${esc(i.label.toUpperCase())} · ${esc(i.date || '')}</span>
+          <div><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title || 'Untitled')} ↗</a></div>
+          <p>${esc(i.desc || 'Open the article for more information.')}</p>
+        </article>`
+      ).join('')
+    : '<div class="story">No news found for this filter.</div>';
+}
+
+/* ── Events ── */
+document.querySelectorAll('[data-days]').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('[data-days]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    days = +b.dataset.days;
+    loadPrice();
+  };
+});
+
+document.querySelectorAll('[data-filter]').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('[data-filter]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    filter = b.dataset.filter;
+    renderNews();
+  };
+});
+
+$('#refreshPrice').onclick = loadPrice;
+$('#savePortfolio').onclick = savePortfolio;
+$('#clearPortfolio').onclick = clearPortfolio;
+$('#saveAlert').onclick = setPriceAlert;
+
+$('#enableNotifications').onclick = async () => {
+  if (!('Notification' in window)) {
+    $('#alertStatus').textContent = 'Browser notifications not supported. In-page alerts still work.';
+    return;
+  }
+  try {
+    const permission = await Notification.requestPermission();
+    $('#alertStatus').textContent =
+      permission === 'granted'
+        ? 'Browser notifications enabled.'
+        : 'Notifications not enabled; in-page alerts remain active.';
+  } catch (e) {
+    $('#alertStatus').textContent = 'Could not request notification permission.';
+  }
+};
+
+$('#currency').addEventListener('change', e => {
+  currency = e.target.value;
+  renderAlerts();
+  loadPrice();
+});
+
+$('#refreshNews').onclick = loadNews;
+$('#search').oninput = renderNews;
+
+$('#reloadTracker').onclick = () => {
+  const f = $('#trackerFrame');
+  f.src = 'https://conortttttt.github.io/holo-unyt-tracker/?refresh=' + Date.now();
+};
+
+function clock() {
+  $('#clock').textContent = new Date().toLocaleString('en-GB', {
+    dateStyle: 'medium',
+    timeStyle: 'short'
+  });
+}
+clock();
+setInterval(clock, 30000);
+
+renderPortfolio(NaN);
+renderAlerts();
+loadPrice();
+loadNews();
+setInterval(loadPrice, 60000);
+setInterval(loadNews, 600000);
+
+window.addEventListener('resize', () => {
+  // redraw chart with last known data is complex; simple refresh on next price load is fine
+});
+</script>
+</body>
+</html>
