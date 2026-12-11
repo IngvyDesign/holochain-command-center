@@ -1,1019 +1,938 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HOLOCHAIN COMMAND CENTER 9.0</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOLOCHAIN COMMAND CENTER 9.3</title>
 <style>
-:root{
-  --bg:#0d2226;
-  --panel:#16363c;
-  --panel2:#1c4249;
-  --line:#2f5a61;
-  --txt:#f0fbf9;
-  --muted:#9bb8b7;
-  --cyan:#5ce0d0;
-  --lime:#b8f07a;
-  --red:#ff8a90;
-  --amber:#f0c674;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:radial-gradient(ellipse at 75% -15%,#2a5a60 0,transparent 48%),var(--bg);
-  color:var(--txt);
-  font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial;
-  min-height:100vh;
-}
+:root{--bg:#0b1725;--panel:#14283a;--panel2:#1a3549;--line:#31546b;--txt:#eff8ff;--muted:#a9bfce;--cyan:#63e4df;--lime:#c4f28a;--red:#ff9298;--blue:#77baff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#183b58 0,transparent 38%),radial-gradient(ellipse at 88% 8%,#16494c 0,transparent 34%),var(--bg);color:var(--txt);font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial}
 
-/* Top ticker */
-.top-news{
-  height:40px;
-  background:#122c31;
-  border-bottom:1px solid #1a353c;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:0 clamp(12px,3vw,36px);
-  overflow:hidden;
-  position:relative;
-  z-index:10;
-}
-.top-news-label{
-  font-size:10px;
-  letter-spacing:.14em;
-  font-weight:800;
-  color:var(--cyan);
-  white-space:nowrap;
-  flex-shrink:0;
-}
-.top-news-label span{color:var(--lime);margin-left:6px;font-size:9px}
+.top-news{height:43px;background:#153238;border-bottom:1px solid #1c3941;display:flex;align-items:center;gap:14px;padding:0 clamp(12px,3vw,42px);overflow:hidden;position:relative;z-index:5}
+.top-news-label{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--cyan);white-space:nowrap}
+.top-news-label span{color:var(--lime);margin-left:8px;font-size:9px}
 .ticker-window{overflow:hidden;white-space:nowrap;flex:1;min-width:0}
-.ticker-track{
-  display:inline-flex;
-  align-items:center;
-  gap:32px;
-  white-space:nowrap;
-  animation:tickerMove 90s linear infinite;
-}
+.ticker-track{display:inline-flex;align-items:center;gap:36px;white-space:nowrap;animation:tickerMove 110s linear infinite}
 .ticker-track:hover{animation-play-state:paused}
-.ticker-track a{
-  font-size:12px;
-  color:#d5e8e7;
-  text-decoration:none;
-}
+.ticker-track a{font-size:12px;color:#dcebea;text-decoration:none}
 .ticker-track a:hover{color:var(--cyan)}
-.ticker-track a:before{
-  content:"◆";
-  font-size:7px;
-  color:var(--lime);
-  margin-right:8px;
-}
-@keyframes tickerMove{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
+.ticker-track a:before{content:"◆";font-size:8px;color:var(--lime);margin-right:9px}
+.ticker-refresh{border:0;background:transparent;color:var(--cyan);padding:4px 7px;font-size:17px}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+header{padding:28px clamp(18px,4vw,56px) 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center}.mark{width:48px;height:48px;border:1px solid var(--cyan);border-radius:15px;display:grid;place-items:center;color:var(--cyan);font-size:24px;box-shadow:0 0 24px #52e0d022}
+h1{font-size:clamp(20px,3vw,29px);letter-spacing:.13em;margin:0;font-weight:800}.sub{color:var(--muted);font-size:12px;letter-spacing:.17em}
+.status{color:var(--lime);font-size:12px;letter-spacing:.1em}.wrap{max-width:1450px;margin:auto;padding:24px clamp(14px,3vw,42px) 50px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.panel{background:linear-gradient(145deg,#1a3549 0%,#12283a 100%);border:1px solid #31546b;border-radius:17px;padding:19px;box-shadow:0 14px 36px #02091470,inset 0 1px 0 #ffffff0a;min-width:0;position:relative;overflow:hidden}
+.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.17em;font-weight:700}.panel h2{font-size:16px;margin:3px 0 0}.muted{color:var(--muted)}.price{font-size:clamp(30px,4vw,43px);font-weight:750;letter-spacing:-.04em;margin:7px 0}.change{color:var(--lime);font-size:13px}.metrics{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{font-size:14px}
+button,.chip{background:#23445a;border:1px solid #426d86;color:var(--txt);padding:8px 12px;border-radius:9px;cursor:pointer;font:inherit;font-size:12px}button:hover,.chip.active{border-color:var(--cyan);color:var(--cyan);background:#12353b}.periods{display:flex;gap:6px;flex-wrap:wrap}
+canvas{width:100%;height:190px;display:block}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.link{display:flex;align-items:center;justify-content:space-between;padding:13px;border:1px solid #365c73;border-radius:11px;text-decoration:none;color:var(--txt);background:linear-gradient(145deg,#1c3b50,#142c40);gap:10px}.link:hover{border-color:var(--cyan);transform:translateY(-1px)}.link strong{display:block;font-size:13px}.link small{color:var(--muted);font-size:11px}.arrow{color:var(--cyan)}
+.news-tools{display:flex;gap:7px;flex-wrap:wrap}.newslist{display:grid;gap:10px}.story{padding:13px;border:1px solid #365c73;border-radius:12px;background:#142d42}.story a{color:var(--txt);text-decoration:none;font-weight:650}.story a:hover{color:var(--cyan)}.story p{margin:6px 0 0;color:var(--muted);font-size:12px}.tag{display:inline-block;color:var(--cyan);font-size:10px;letter-spacing:.12em;margin-bottom:5px}
+.note{font-size:12px;color:var(--muted);border-left:2px solid var(--lime);padding:8px 12px;background:#28494a;border-radius:0 8px 8px 0}
+footer{color:var(--muted);font-size:11px;margin-top:18px;text-align:center}
+input{background:#102438;color:var(--txt);border:1px solid #42627a;border-radius:9px;padding:9px;min-width:180px}
+@media(max-width:850px){.span8,.span4,.span6{grid-column:span 12}.links{grid-template-columns:1fr}.tracker-crop{height:190px!important}}
 
+
+.newslist{max-height:560px;overflow:auto;padding-right:5px}
+
+.market-row{border-bottom:1px solid #29485e}
+.market-row td{padding:10px 7px;white-space:nowrap}
+.market-row a{color:var(--cyan);text-decoration:none;font-weight:650}
+.market-row a:hover{text-decoration:underline}
+.wallet-card{background:linear-gradient(135deg,#1d3d53,#152b40);border:1px solid #42627a;border-radius:12px;padding:12px}
+.wallet-card-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.wallet-card b{font-size:13px}
+.wallet-card .address{font-size:10px;color:var(--muted);word-break:break-all;margin:5px 0}
+.wallet-card .balance{font-size:20px;font-weight:800;color:var(--cyan)}
+.wallet-card .wallet-value{font-size:11px;color:var(--muted)}
+.wallet-card button{padding:5px 8px;font-size:10px}
+.glance-card{min-height:155px}
+@media(max-width:900px){.span3,.span7,.span5{grid-column:span 12}}
+
+@media(max-width:900px){.span8,.span4{grid-column:span 12}.newslist{max-height:none}}
+
+/* 9.1 responsive light interface */
+:root{
+ --bg:#edf4f7;--panel:#ffffff;--panel2:#f4f9fb;--line:#cbdde5;
+ --txt:#183447;--muted:#587181;--cyan:#087f86;--lime:#4d8b36;
+ --red:#c64e5c;--blue:#2876b8;
+}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(83,190,195,.17),transparent 34%),
+  radial-gradient(ellipse at 92% 8%,rgba(97,157,213,.13),transparent 30%),
+  var(--bg);
+ color:var(--txt);min-width:320px;
+}
 header{
-  padding:22px clamp(16px,4vw,48px) 18px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  gap:16px;
-  align-items:center;
-  flex-wrap:wrap;
+ background:rgba(255,255,255,.82);backdrop-filter:blur(14px);
+ border-bottom:1px solid #d5e3e9;padding-top:20px;padding-bottom:18px;
 }
-.brand{display:flex;gap:12px;align-items:center}
-.mark{
-  width:44px;height:44px;
-  border:1px solid var(--cyan);
-  border-radius:13px;
-  display:grid;place-items:center;
-  color:var(--cyan);
-  font-size:22px;
-  box-shadow:0 0 20px #52e0d018;
-}
-h1{
-  font-size:clamp(18px,2.8vw,26px);
-  letter-spacing:.12em;
-  margin:0;
-  font-weight:800;
-}
-.sub{color:var(--muted);font-size:11px;letter-spacing:.16em;margin-top:2px}
-.status{
-  color:var(--lime);
-  font-size:11px;
-  letter-spacing:.1em;
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.status .dot{
-  width:7px;height:7px;
-  border-radius:50%;
-  background:var(--lime);
-  box-shadow:0 0 8px var(--lime);
-  animation:pulse 2s ease-in-out infinite;
-}
-@keyframes pulse{
-  0%,100%{opacity:1}
-  50%{opacity:.45}
-}
-
-.wrap{max-width:1480px;margin:auto;padding:20px clamp(12px,3vw,36px) 48px}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.brand .mark{background:#e5f7f5;box-shadow:0 5px 18px #0a85851a}
+h1{color:#16364a;letter-spacing:.105em}
+.sub{color:#607b8b}
+.status{color:#397b3b}
+.wrap{width:min(100%,1540px);padding-top:22px}
+.grid{gap:16px;align-items:stretch}
 .panel{
-  background:linear-gradient(150deg,#1d454bee,#152e34ee);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:16px 18px;
-  box-shadow:0 10px 28px #0004;
-  min-width:0;
+ background:linear-gradient(155deg,#ffffff 0%,#f7fbfd 100%)!important;
+ border:1px solid #cbdde5!important;border-radius:18px;
+ box-shadow:0 8px 26px rgba(28,66,88,.075),0 1px 2px rgba(28,66,88,.05);
+ padding:clamp(15px,1.55vw,22px);
+ color:var(--txt);
 }
-.span8{grid-column:span 8}
-.span4{grid-column:span 4}
-.span12{grid-column:span 12}
-.span6{grid-column:span 6}
-
-.panelhead{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:10px;
-  margin-bottom:12px;
-  flex-wrap:wrap;
+.panel:before{
+ content:"";position:absolute;left:0;top:0;width:100%;height:3px;
+ background:linear-gradient(90deg,#16a6a4,#72c7d0 55%,#a7d978);
+ opacity:.72;pointer-events:none;
 }
-.eyebrow{
-  color:var(--cyan);
-  font-size:10px;
-  letter-spacing:.16em;
-  font-weight:700;
+.panel h2{color:#183b50;font-size:clamp(15px,1.2vw,17px)}
+.eyebrow{color:#087f86}
+.muted,.metric small,.link small,.wallet-card .address,.wallet-card .wallet-value{color:#607b8b}
+.price{color:#17394d}
+.change{color:#397b3b}
+.glance-card{
+ min-height:146px!important;
+ background:linear-gradient(145deg,#ffffff,#f0f8fb)!important;
+ border-color:#c5dce4!important;
 }
-.panel h2{font-size:15px;margin:2px 0 0;font-weight:700}
-.muted{color:var(--muted)}
-.price{
-  font-size:clamp(28px,4vw,40px);
-  font-weight:750;
-  letter-spacing:-.03em;
-  margin:4px 0 2px;
-  font-variant-numeric:tabular-nums;
-}
-.change{font-size:13px;font-weight:500}
-.metrics{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
-.metric small{display:block;color:var(--muted);font-size:10px;letter-spacing:.04em}
-.metric b{font-size:13px;font-variant-numeric:tabular-nums}
-
+.glance-card:nth-of-type(2){background:linear-gradient(145deg,#f3fbfa,#e8f6f4)!important}
+.glance-card:nth-of-type(3){background:linear-gradient(145deg,#f5f9ff,#eaf2fb)!important}
+.glance-card:nth-of-type(4){background:linear-gradient(145deg,#fbfcf4,#f2f7e9)!important}
+.glance-card:nth-of-type(5){background:linear-gradient(145deg,#f8faff,#edf3fa)!important}
+.glance-card a{font-weight:700}
 button,.chip{
-  background:#234a52;
-  border:1px solid #3d6b72;
-  color:var(--txt);
-  padding:7px 11px;
-  border-radius:8px;
-  cursor:pointer;
-  font:inherit;
-  font-size:12px;
-  transition:border-color .15s,color .15s,background .15s;
+ background:#e9f4f6;border:1px solid #bdd5df;color:#21475a;
+ min-height:38px;transition:background .16s ease,border-color .16s ease,transform .16s ease;
 }
-button:hover,.chip:hover,.chip.active{
-  border-color:var(--cyan);
-  color:var(--cyan);
-  background:#16353c;
+button:hover,.chip.active{
+ background:#d9f1ef;border-color:#159b9a;color:#076d73;
 }
-button:disabled{opacity:.5;cursor:not-allowed}
-.periods{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0 6px}
-canvas{width:100%;height:240px;display:block;border-radius:8px}
-
-.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+ outline:3px solid rgba(8,127,134,.28);outline-offset:2px;
+}
+input,select,textarea{
+ background:#fff!important;color:#19394c!important;border:1px solid #c4d7e0!important;
+ border-radius:10px!important;min-height:40px;max-width:100%;
+}
+input::placeholder{color:#8aa0ad}
+.links{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .link{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:11px 12px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  text-decoration:none;
-  color:var(--txt);
-  background:#17353b;
-  gap:8px;
-  transition:border-color .15s,transform .12s;
+ background:linear-gradient(145deg,#f7fbfd,#edf5f8)!important;
+ border:1px solid #d0e0e7!important;color:#19394c!important;
+ border-radius:13px;padding:14px;min-height:68px;
+ transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
 }
-.link:hover{border-color:var(--cyan);transform:translateY(-1px)}
-.link strong{display:block;font-size:12px}
-.link small{color:var(--muted);font-size:10px}
-.arrow{color:var(--cyan);flex-shrink:0}
-
-.news-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.newslist{
-  display:grid;
-  gap:9px;
-  max-height:520px;
-  overflow:auto;
-  padding-right:4px;
-}
+.link:hover{border-color:#55b9b6!important;box-shadow:0 5px 15px rgba(22,112,125,.09);transform:translateY(-2px)}
+.link small{color:#607b8b!important}
+.arrow{color:#07888a}
 .story{
-  padding:11px 13px;
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:#16353b;
+ background:#f7fbfd!important;border:1px solid #d6e4ea!important;
+ border-radius:13px;color:#18394c;
 }
-.story a{color:var(--txt);text-decoration:none;font-weight:600;font-size:13px}
-.story a:hover{color:var(--cyan)}
-.story p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.4}
-.tag{
-  display:inline-block;
-  color:var(--cyan);
-  font-size:9px;
-  letter-spacing:.1em;
-  margin-bottom:4px;
-  font-weight:600;
+.story a{color:#19394c}
+.note{background:#eef7f4;color:#456a65;border-left-color:#77ad5d}
+.top-news{background:#163b50;border-bottom:1px solid #2d596d}
+.top-news-label{color:#8de5dd}
+.ticker-track a{color:#edf8fb}
+footer{color:#708896}
+.market-row{border-bottom-color:#dbe7ec}
+.market-row td{padding:11px 8px}
+.market-row:hover{background:#f0f7fa}
+.wallet-card{
+ background:linear-gradient(145deg,#f7fbfd,#edf5f8)!important;
+ border:1px solid #cbdde5!important;border-radius:14px;
+ box-shadow:0 4px 14px rgba(28,66,88,.055);
 }
+.wallet-card .balance{color:#087f86}
+table{color:#244458}
+thead{background:#f0f6f8}
+#portfolioPanel,#alertsPanel{background:linear-gradient(145deg,#fff,#f5fafb)!important}
+#marketRows a{white-space:nowrap}
+#alertList .story{background:#f6fafb!important}
+#newsPanel,#trackerPanel{min-width:0}
+canvas{max-width:100%}
 
-.note{
-  font-size:12px;
-  color:var(--muted);
-  border-left:3px solid var(--amber);
-  padding:9px 12px;
-  background:#2a3f3a;
-  border-radius:0 8px 8px 0;
-  margin:10px 0;
+/* Large tablets / small laptops */
+@media(max-width:1100px){
+ .wrap{padding-left:20px;padding-right:20px}
+ .grid{gap:13px}
+ .span8{grid-column:span 7}
+ .span4{grid-column:span 5}
+ .panel{padding:16px}
+ .links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.note b{color:var(--txt)}
-
-footer{
-  color:var(--muted);
-  font-size:10px;
-  margin-top:16px;
-  text-align:center;
-  letter-spacing:.04em;
-}
-
-input,select{
-  background:#142e33;
-  color:var(--txt);
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:8px 10px;
-  font:inherit;
-  font-size:12px;
-}
-input:focus,select:focus{
-  outline:none;
-  border-color:var(--cyan);
-}
-label{font-size:11px;color:var(--muted)}
-
-.tracker-crop{
-  height:180px;
-  overflow:hidden;
-  position:relative;
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:#060f12;
-}
-.tracker-crop iframe{
-  position:absolute;
-  top:-340px;
-  left:0;
-  width:100%;
-  height:1200px;
-  border:0;
-  background:#060f12;
-}
-
-.alert-item{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  padding:8px 11px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:#16353b;
-  margin-bottom:6px;
-  font-size:12px;
-}
-.alert-item .remove{
-  padding:4px 8px;
-  font-size:11px;
-}
-
-.status-bar{
-  display:flex;
-  gap:14px;
-  flex-wrap:wrap;
-  align-items:center;
-  font-size:11px;
-  color:var(--muted);
-  margin-top:8px;
-}
-.status-bar .ok{color:var(--lime)}
-.status-bar .err{color:var(--red)}
-
+/* Tablets: summary cards in two columns, content panels full width */
 @media(max-width:900px){
-  .span8,.span4,.span6{grid-column:span 12}
-  .links{grid-template-columns:1fr}
-  .newslist{max-height:none}
-  .tracker-crop{height:160px}
+ header{padding:17px 22px}
+ .wrap{padding:17px 18px 36px}
+ .span3{grid-column:span 6}
+ .span8,.span4,.span6,.span7,.span5,.span12{grid-column:span 12}
+ .glance-card{min-height:135px!important}
+ .panelhead{flex-wrap:wrap}
+ .news-tools{gap:6px}
+ .newslist{max-height:none}
 }
-</style>
-</head>
+/* Phones */
+@media(max-width:600px){
+ body{font-size:14px}
+ .top-news{height:38px;padding:0 10px;gap:8px}
+ .top-news-label{font-size:9px;letter-spacing:.08em}
+ .ticker-track{gap:22px}
+ .ticker-track a{font-size:11px}
+ header{padding:14px 14px 13px;gap:10px}
+ .brand{gap:10px;align-items:flex-start}
+ .brand .mark{width:39px;height:39px;border-radius:12px;font-size:20px;flex:0 0 auto}
+ h1{font-size:clamp(16px,5vw,21px);letter-spacing:.055em;line-height:1.25}
+ .sub{font-size:9px;letter-spacing:.09em;margin-top:4px}
+ .status{font-size:10px;letter-spacing:.05em;width:100%}
+ .wrap{padding:12px 11px 28px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ .span3,.span4,.span5,.span6,.span7,.span8,.span12{grid-column:1/-1}
+ .panel{padding:14px;border-radius:15px}
+ .glance-card{min-height:0!important;padding:15px}
+ .glance-card>div[id]{font-size:27px!important}
+ .panelhead{align-items:flex-start;gap:9px;margin-bottom:12px}
+ .panelhead button{font-size:11px;padding:7px 9px}
+ .price{font-size:clamp(29px,9vw,38px)}
+ .metrics{gap:13px;margin-top:14px}
+ .metric{min-width:calc(50% - 8px)}
+ .links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .link{padding:11px;min-height:68px;gap:7px}
+ .link strong{font-size:12px}
+ .link small{font-size:10px;line-height:1.35}
+ .arrow{font-size:13px}
+ .periods{gap:5px}
+ .periods button,.news-tools button{padding:7px 9px;min-height:34px;font-size:11px}
+ canvas{height:165px}
+ .newslist{max-height:none;padding-right:0}
+ .story{padding:11px}
+ .market-row td{padding:9px 7px;font-size:11px}
+ #marketsPanel>div[style*="overflow:auto"]{margin:0 -4px}
+ #walletPanel input,#portfolioPanel input,#alertsPanel input{width:100%;min-width:0}
+ #walletPanel>div[style*="display:grid"]{grid-template-columns:minmax(0,1fr)!important}
+ #alertsPanel>div[style*="display:flex"]{align-items:stretch}
+ #alertsPanel label{flex:1;min-width:0}
+ #alertsPanel button,#portfolioPanel button,#walletPanel button{min-height:40px}
+ footer{padding:0 12px;line-height:1.6}
+}
+/* Narrow phones */
+@media(max-width:380px){
+ .links{grid-template-columns:1fr}
+ .link{min-height:58px}
+ .panel{padding:12px}
+ .glance-card>div[id]{font-size:24px!important}
+ .brand .mark{width:35px;height:35px}
+ h1{font-size:15px}
+ .sub{font-size:8px}
+ .metrics{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* 9.2 visual refinement — preserves the existing layout, sections and breakpoints */
+:root{
+ --bg:#eef4f7;--txt:#17364a;--muted:#607989;--line:#d5e2e8;
+ --cyan:#087f86;--lime:#548d3b;
+}
+body{
+ background:
+  radial-gradient(ellipse at 4% 2%,rgba(54,169,174,.13),transparent 30%),
+  radial-gradient(ellipse at 96% 0%,rgba(92,148,207,.12),transparent 29%),
+  linear-gradient(180deg,#f5f9fb 0%,#edf4f7 55%,#eaf2f6 100%);
+ letter-spacing:.005em;
+}
+.top-news{
+ background:linear-gradient(90deg,#123b50,#17495a 55%,#15505a);
+ box-shadow:0 3px 14px rgba(20,57,76,.12);
+}
+header{
+ background:rgba(255,255,255,.9);
+ box-shadow:0 5px 22px rgba(24,62,82,.045);
+}
+.brand .mark{
+ width:52px;height:52px;border-radius:16px;
+ background:linear-gradient(145deg,#e5f7f5,#eef6fb);
+ border:1px solid #b9dcd9;color:#087f86;
+ box-shadow:0 7px 20px rgba(8,127,134,.12),inset 0 1px 0 #fff;
+}
+h1{font-weight:850;letter-spacing:.085em}
+.sub{font-weight:650}
+.status{font-weight:750}
+.wrap{padding-top:25px}
+.grid{gap:17px}
+.panel{
+ border:1px solid #d3e1e8!important;
+ border-radius:19px;
+ box-shadow:0 10px 28px rgba(31,68,88,.065),0 2px 5px rgba(31,68,88,.035);
+ transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease;
+}
+.panel:hover{
+ border-color:#bfd7df!important;
+ box-shadow:0 13px 32px rgba(31,68,88,.085),0 2px 6px rgba(31,68,88,.04);
+}
+.panel:before{height:3px;opacity:.82}
+.panelhead{margin-bottom:18px}
+.eyebrow{font-size:10px;letter-spacing:.19em;font-weight:800}
+.panel h2{font-weight:780;letter-spacing:-.015em}
+.price{font-weight:820;letter-spacing:-.055em}
+.glance-card{box-shadow:0 7px 20px rgba(31,68,88,.055)}
+button,.chip{
+ border-radius:10px;font-weight:700;letter-spacing:.01em;
+ box-shadow:0 1px 2px rgba(23,54,74,.035);
+}
+.link{
+ position:relative;overflow:hidden;
+ box-shadow:0 2px 7px rgba(31,68,88,.025);
+}
+.link:before{
+ content:"";position:absolute;inset:0 auto 0 0;width:3px;
+ background:linear-gradient(180deg,#16a6a4,#a7d978);
+ opacity:0;transition:opacity .16s ease;
+}
+.link:hover:before{opacity:1}
+.link strong{font-weight:760;letter-spacing:-.01em}
+.story{
+ box-shadow:0 2px 8px rgba(31,68,88,.025);
+ transition:border-color .16s ease,box-shadow .16s ease;
+}
+.story:hover{border-color:#b9d6df!important;box-shadow:0 5px 14px rgba(31,68,88,.055)}
+.wallet-card{box-shadow:0 5px 16px rgba(31,68,88,.045)}
+.note{border-radius:0 10px 10px 0}
+table{border-collapse:separate;border-spacing:0}
+thead th{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#607989}
+footer{padding-top:14px;border-top:1px solid rgba(173,197,208,.45)}
+@media(max-width:600px){
+ .brand .mark{width:39px;height:39px}
+ .grid{gap:12px}
+ .panel{box-shadow:0 6px 19px rgba(31,68,88,.06)}
+}
+@media(prefers-reduced-motion:reduce){
+ .panel,.link,.story,button{transition:none!important}
+}
+
+
+/* 9.3 visual refinement: kleurcodering per functie, duidelijkere hiërarchie.
+   Layout, kolommen, breakpoints en inhoud zijn ongewijzigd. */
+:root{--muted:#3f5666;--txt:#0c2230}
+body{background:linear-gradient(180deg,#f2f7fa 0%,#e8eff4 60%,#e4ecf2 100%)}
+
+/* Kleurfamilies per sectie (volgorde in het grid) */
+main .grid>section{--ac:#17a5a0;--ink:#0b6e74;--soft:#eaf7f6;--edge:#bfe3e1;--ring:rgba(23,165,160,.25)}
+/* blauw: navigatie en officiële kanalen */
+main .grid>section:nth-of-type(3),main .grid>section:nth-of-type(6),main .grid>section:nth-of-type(13){--ac:#3d8fdb;--ink:#1d62a3;--soft:#ebf3fb;--edge:#c3dbf2;--ring:rgba(61,143,219,.25)}
+/* indigo: persoonlijke gegevens */
+main .grid>section:nth-of-type(4),main .grid>section:nth-of-type(7),main .grid>section:nth-of-type(8),main .grid>section:nth-of-type(10){--ac:#6c74dc;--ink:#4349ad;--soft:#eff0fc;--edge:#cdd0f3;--ring:rgba(108,116,220,.25)}
+/* amber: tijdgevoelig en nieuws */
+main .grid>section:nth-of-type(1),main .grid>section:nth-of-type(12){--ac:#e2a329;--ink:#86560a;--soft:#fdf5e2;--edge:#f0dba8;--ring:rgba(226,163,41,.3)}
+/* koraal: veiligheid */
+main .grid>section:nth-of-type(14){--ac:#e0626d;--ink:#a8333f;--soft:#fdeeef;--edge:#f1c6ca;--ring:rgba(224,98,109,.25)}
+
+/* Header */
+header{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.sub,.muted,.metric small,.wallet-card .address,.wallet-card .wallet-value{color:#3f5666}
+.status{background:#e9f5ea;border:1px solid #cfe5d0;color:#2c6a33;padding:6px 13px;border-radius:999px}
+.top-news{background:linear-gradient(90deg,#0f3447,#15475a 60%,#14505a)}
+
+/* Panelen */
+.panel:before{height:4px;opacity:1;background:var(--ac)}
+.eyebrow{color:var(--ink);font-size:11px;letter-spacing:.15em}
+.panel h2{color:#0c2230}
+main .grid>section a[style*="var(--cyan)"]{color:var(--ink)!important}
+.muted[style*="font-size:10px"]{font-size:11px!important}
+.price,.metric b,.glance-card>div[id],.market-row td,.wallet-card .balance{font-variant-numeric:tabular-nums}
+.price{color:#0a1f2c}
+.change{font-weight:650}
+.metric b{font-size:15px;color:#0c2230}
+
+/* Overzichtskaarten bovenaan */
+main .grid>section.glance-card{background:linear-gradient(160deg,var(--soft) 0%,#fff 85%)!important;border-color:var(--edge)!important}
+main .grid>section.glance-card>div[id]:not(.muted){color:var(--ink)}
+main .grid>section.glance-card>div.muted[id]{font-size:11px!important;font-weight:400;letter-spacing:0;color:#3f5666}
+main .grid>section.glance-card a{color:var(--ink)!important;font-weight:750}
+
+/* Knoppen: primair, secundair en filter */
+button,.chip{background:#fff;border-color:#bfd2dc;color:#1c4155}
+button:hover{background:var(--soft);border-color:var(--ac);color:var(--ink)}
+button.chip.active,button.chip.active:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+#savePortfolio,#saveAlert,#addWallet{background:var(--ink);border-color:var(--ink);color:#fff}
+#savePortfolio:hover,#saveAlert:hover,#addWallet:hover{background:var(--ink);color:#fff;filter:brightness(1.12)}
+span.chip{background:var(--soft);border-color:var(--edge);color:var(--ink);cursor:default}
+a.chip{background:#fff;color:var(--ink);border-color:var(--edge)}
+a.chip:hover{background:var(--soft);border-color:var(--ac)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ring)}
+main input:focus,main select:focus{border-color:var(--ac)!important;box-shadow:0 0 0 3px var(--ring)}
+
+/* Tegels, nieuws en kaarten */
+main .link,main .story,main .wallet-card,main #alertList .story{background:var(--soft)!important;border:1px solid var(--edge)!important}
+main .link strong{color:#0c2230}
+main .link small{color:#3f5666!important}
+main .link .arrow{color:var(--ink)}
+main .link:hover{background:#fff!important;border-color:var(--ac)!important}
+.link:before{background:var(--ac)}
+main #news .story{background:#fff!important;border-color:#e6e0cc!important}
+main #news .story:hover{border-color:var(--ac)!important}
+main .story a{color:#0c2230}
+main .story a:hover{color:var(--ink)}
+.tag{color:var(--ink);font-weight:700}
+.wallet-card .balance{color:var(--ink)}
+.newslist{scrollbar-width:thin;scrollbar-color:#b6cbd6 transparent}
+
+/* Tabel */
+thead{background:var(--soft)}
+thead th{color:var(--ink)!important;padding:10px 8px!important;font-weight:800}
+.market-row:nth-child(even){background:#f8fbfc}
+.market-row:hover{background:var(--soft)}
+.market-row a{display:inline-block;color:var(--ink);background:var(--soft);border:1px solid var(--edge);padding:3px 10px;border-radius:8px;text-decoration:none}
+.market-row a:hover{background:#fff;border-color:var(--ac);text-decoration:none}
+
+/* Tracker en waarschuwing */
+.tracker-crop{border-color:var(--edge)!important}
+.note{background:var(--soft);color:#5d2a31;border-left:3px solid var(--ac);border-radius:0 10px 10px 0}
+.note b{color:var(--ink)}
+footer{color:#445b6a}
+
+/* donkerdere tekst */
+body{color:#0c2230}
+table{color:#14303f}
+input::placeholder{color:#6b8190}
+.story p,.muted,.metric small,.link small,.sub,label{color:#3f5666}
+.ticker-track a{color:#fff}
+
+/* Nieuwsticker */
+.top-news{background:linear-gradient(90deg,#0f3447,#15475a 60%,#14505a)}
+.top-news-label{color:#8de5dd}
+.top-news-label span{color:#f5c76a;margin-left:8px;font-size:9px}
+.ticker-track a{color:#fff;font-size:12.5px}
+.ticker-track a:hover{color:#8de5dd}
+.ticker-track a:before{color:#f5c76a}
+.ticker-track a b{font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-right:8px;padding:2px 7px;border-radius:6px}
+.ticker-track a b.tk-h{background:rgba(141,229,221,.18);color:#8de5dd}
+.ticker-track a b.tk-c{background:rgba(245,199,106,.2);color:#f5c76a}
+.top-news .ticker-refresh{border:0;background:transparent;color:#8de5dd;min-height:0;font-size:17px;box-shadow:none}
+.top-news .ticker-refresh:hover{background:rgba(255,255,255,.14);color:#fff;border:0}
+@media(max-width:600px){.top-news-label span{display:none}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none!important}.ticker-window{overflow-x:auto}}
+
+/* Dag/nacht-schakelaar */
+.theme-switch{display:inline-flex;vertical-align:middle;margin-left:12px;padding:2px;gap:2px;background:#fff;border:1px solid #bcd3dc;border-radius:999px;font-size:11px;letter-spacing:0;font-weight:700;line-height:1}
+.theme-switch button{min-height:26px;padding:0 11px;border:0;border-radius:999px;background:transparent;color:#3f5666;font:inherit;font-size:11px;letter-spacing:.02em;font-weight:700;box-shadow:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.theme-switch button:hover{background:rgba(11,110,116,.1);color:#0b6e74;border:0}
+.theme-switch button[aria-pressed="true"],.theme-switch button[aria-pressed="true"]:hover{background:#0b6e74;color:#fff}
+@media(max-width:600px){.theme-switch{margin-left:0;margin-top:6px;display:flex;width:max-content}}
+
+/* Nachtthema */
+:root[data-theme="dark"]{color-scheme:dark;--txt:#e8f3f8;--muted:#a9c0cf;--line:#2a4a5c;--cyan:#7fe3dc;--lime:#9bd67a;--red:#ff8f98;--blue:#8cc4fb}
+:root[data-theme="dark"] body{background:linear-gradient(180deg,#0c1b27 0%,#0a1620 60%,#08111a 100%);color:#e8f3f8}
+:root[data-theme="dark"] main .grid>section{--ac:#2cc5bf;--ink:#7fe3dc;--soft:#12353a;--edge:#25595e;--ring:rgba(44,197,191,.35)}
+:root[data-theme="dark"] main .grid>section:nth-of-type(3),:root[data-theme="dark"] main .grid>section:nth-of-type(6),:root[data-theme="dark"] main .grid>section:nth-of-type(13){--ac:#5aa9f0;--ink:#8cc4fb;--soft:#142e45;--edge:#28557d;--ring:rgba(90,169,240,.35)}
+:root[data-theme="dark"] main .grid>section:nth-of-type(4),:root[data-theme="dark"] main .grid>section:nth-of-type(7),:root[data-theme="dark"] main .grid>section:nth-of-type(8),:root[data-theme="dark"] main .grid>section:nth-of-type(10){--ac:#8b92f0;--ink:#b4b9ff;--soft:#1d2248;--edge:#3a4290;--ring:rgba(139,146,240,.35)}
+:root[data-theme="dark"] main .grid>section:nth-of-type(1),:root[data-theme="dark"] main .grid>section:nth-of-type(12){--ac:#eab54a;--ink:#f5cc7a;--soft:#36290f;--edge:#6b5220;--ring:rgba(234,181,74,.35)}
+:root[data-theme="dark"] main .grid>section:nth-of-type(14){--ac:#f0818a;--ink:#ffa8af;--soft:#3a1a21;--edge:#7a3540;--ring:rgba(240,129,138,.35)}
+:root[data-theme="dark"] header{background:rgba(13,30,42,.92);border-bottom-color:#25445a;box-shadow:0 5px 22px rgba(0,0,0,.3)}
+:root[data-theme="dark"] h1{color:#eaf6fb}
+:root[data-theme="dark"] .sub,:root[data-theme="dark"] footer{color:#a9c0cf}
+:root[data-theme="dark"] .brand .mark{background:linear-gradient(145deg,#15383d,#16304a);border-color:#2b6b6e;color:#7fe3dc;box-shadow:0 7px 20px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .status{background:#16301f;border-color:#2c5a38;color:#9bd67a}
+:root[data-theme="dark"] .theme-switch{background:#10222f;border-color:#34566b}
+:root[data-theme="dark"] .theme-switch button{color:#a9c0cf}
+:root[data-theme="dark"] .theme-switch button:hover{background:rgba(127,227,220,.12);color:#7fe3dc}
+:root[data-theme="dark"] .theme-switch button[aria-pressed="true"],:root[data-theme="dark"] .theme-switch button[aria-pressed="true"]:hover{background:#7fe3dc;color:#06202a}
+:root[data-theme="dark"] .top-news{border-bottom:1px solid #1d3d50}
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] #portfolioPanel,:root[data-theme="dark"] #alertsPanel{background:linear-gradient(155deg,#15303f 0%,#10232f 100%)!important;border-color:#2a4a5c!important;box-shadow:0 10px 28px rgba(0,0,0,.35),0 2px 5px rgba(0,0,0,.2);color:#e8f3f8}
+:root[data-theme="dark"] .panel:hover{border-color:#3b6279!important;box-shadow:0 13px 32px rgba(0,0,0,.42)}
+:root[data-theme="dark"] main .grid>section.glance-card{background:linear-gradient(160deg,var(--soft) 0%,#10232f 90%)!important;border-color:var(--edge)!important}
+:root[data-theme="dark"] main .grid>section.glance-card>div.muted[id]{color:#a9c0cf}
+:root[data-theme="dark"] .panel h2,:root[data-theme="dark"] .price,:root[data-theme="dark"] .metric b,:root[data-theme="dark"] main .link strong,:root[data-theme="dark"] main .story a{color:#f1f8fc}
+:root[data-theme="dark"] main .story a:hover{color:var(--ink)}
+:root[data-theme="dark"] .story p,:root[data-theme="dark"] .muted,:root[data-theme="dark"] .metric small,:root[data-theme="dark"] .link small,:root[data-theme="dark"] label,:root[data-theme="dark"] .wallet-card .address,:root[data-theme="dark"] .wallet-card .wallet-value{color:#a9c0cf}
+:root[data-theme="dark"] main .link small{color:#a9c0cf!important}
+:root[data-theme="dark"] table{color:#dcebf3}
+:root[data-theme="dark"] button,:root[data-theme="dark"] .chip,:root[data-theme="dark"] a.chip{background:#1a3547;border-color:#34566b;color:#dcecf4}
+:root[data-theme="dark"] button:hover,:root[data-theme="dark"] a.chip:hover{background:var(--soft);border-color:var(--ac);color:var(--ink)}
+:root[data-theme="dark"] span.chip{background:var(--soft);border-color:var(--edge);color:var(--ink)}
+:root[data-theme="dark"] button.chip.active,:root[data-theme="dark"] button.chip.active:hover,:root[data-theme="dark"] #savePortfolio,:root[data-theme="dark"] #saveAlert,:root[data-theme="dark"] #addWallet,:root[data-theme="dark"] #savePortfolio:hover,:root[data-theme="dark"] #saveAlert:hover,:root[data-theme="dark"] #addWallet:hover{background:var(--ac);border-color:var(--ac);color:#06161f}
+:root[data-theme="dark"] .top-news .ticker-refresh{background:transparent;border:0;color:#8de5dd}
+:root[data-theme="dark"] .theme-switch button{background:transparent}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:#0d1d29!important;color:#e8f3f8!important;border-color:#34566b!important}
+:root[data-theme="dark"] input::placeholder{color:#7f97a7}
+:root[data-theme="dark"] main input:focus,:root[data-theme="dark"] main select:focus{border-color:var(--ac)!important}
+:root[data-theme="dark"] main #news .story{background:#0f2230!important;border-color:var(--edge)!important}
+:root[data-theme="dark"] main .link:hover{background:#1d3b50!important}
+:root[data-theme="dark"] .story:hover{border-color:var(--ac)!important}
+:root[data-theme="dark"] .market-row{border-bottom-color:#223f50}
+:root[data-theme="dark"] .market-row:nth-child(even){background:#12293a}
+:root[data-theme="dark"] .market-row:hover{background:var(--soft)}
+:root[data-theme="dark"] .market-row a:hover{background:#1d3b50}
+:root[data-theme="dark"] .note{color:#ffd5d9}
+:root[data-theme="dark"] footer{border-top-color:rgba(127,160,180,.25)}
+:root[data-theme="dark"] .newslist{scrollbar-color:#3b6279 transparent}
+
+:root[data-theme="dark"] main .story,:root[data-theme="dark"] main .wallet-card,:root[data-theme="dark"] .wallet-card b{color:#e8f3f8}
+</style><script>try{if(localStorage.getItem("hcc-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script></head>
 <body>
+<div class="top-news" role="region" aria-label="Holochain and crypto news ticker"><div class="top-news-label">NEWS<span>HOLOCHAIN · CRYPTO</span></div><div class="ticker-window"><div class="ticker-track" id="tickerTrack"><a href="https://blog.holochain.org/posts/" target="_blank" rel="noopener noreferrer">Loading headlines…</a></div></div><button class="ticker-refresh" id="tickerRefresh" aria-label="Refresh news ticker" title="Refresh news ticker">↻</button></div>
+<header><div class="brand"><div class="mark">◈</div><div><h1>HOLOCHAIN COMMAND CENTER <span style="color:var(--cyan);font-size:12px;letter-spacing:.08em">9.3</span><span class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-set="light" aria-pressed="true">☀ Day</button><button type="button" data-theme-set="dark" aria-pressed="false">☾ Night</button></span></h1><div class="sub">HOLO · HOT · HOLOFUEL · P2P ECOSYSTEM</div></div></div><div class="status">● PERSONAL DASHBOARD <span id="clock" style="color:var(--muted);margin-left:10px"></span></div></header>
+<main class="wrap"><div class="grid">
 
-<div class="top-news">
-  <div class="top-news-label">LIVE <span>HOT</span></div>
-  <div class="ticker-window">
-    <div class="ticker-track" id="tickerTrack">
-      <a href="https://holo.host/resources/safety-reminders-holofuel-launch-hot-swap/" target="_blank" rel="noopener">Official security notice · HOT ↔ HoloFuel migration</a>
-      <a href="https://blog.holochain.org/" target="_blank" rel="noopener">Holochain Blog · latest developer updates</a>
-      <a href="https://holo.host/blog/" target="_blank" rel="noopener">Holo Hosting Blog · HoloFuel & hosting</a>
-      <a href="https://netzero.zone" target="_blank" rel="noopener">Net Zero · HoloFuel platform</a>
-      <a href="https://www.holochain.org/roadmap/" target="_blank" rel="noopener">Holochain Roadmap · releases & progress</a>
-      <a href="https://conortttttt.github.io/holo-unyt-tracker/" target="_blank" rel="noopener">Community HOT bridge tracker</a>
-      <!-- duplicate for seamless loop -->
-      <a href="https://holo.host/resources/safety-reminders-holofuel-launch-hot-swap/" target="_blank" rel="noopener">Official security notice · HOT ↔ HoloFuel migration</a>
-      <a href="https://blog.holochain.org/" target="_blank" rel="noopener">Holochain Blog · latest developer updates</a>
-      <a href="https://holo.host/blog/" target="_blank" rel="noopener">Holo Hosting Blog · HoloFuel & hosting</a>
-      <a href="https://netzero.zone" target="_blank" rel="noopener">Net Zero · HoloFuel platform</a>
-      <a href="https://www.holochain.org/roadmap/" target="_blank" rel="noopener">Holochain Roadmap · releases & progress</a>
-      <a href="https://conortttttt.github.io/holo-unyt-tracker/" target="_blank" rel="noopener">Community HOT bridge tracker</a>
-    </div>
-  </div>
-</div>
+<section class="panel span3 glance-card" style="background:linear-gradient(145deg,#173b56,#102a42);border-color:#3a6887">
+ <div class="eyebrow">HOT → HOLOFUEL</div><div style="font-size:12px;color:var(--muted);margin-top:5px">Minimum swap-window milestone</div>
+ <div id="swapCountdown" style="font-size:clamp(23px,3vw,34px);font-weight:800;letter-spacing:-.04em;margin:8px 0 2px">Calculating…</div>
+ <div id="swapCountdownSub" class="muted" style="font-size:10px">1 May 2027 · not a confirmed closing date</div>
+ <a href="https://netzero.zone/parameters" target="_blank" rel="noopener" style="display:inline-block;color:var(--cyan);font-size:10px;margin-top:8px">Official swap parameters ↗</a>
+</section>
+<section class="panel span3 glance-card" style="background:linear-gradient(145deg,#16434b,#12313f);border-color:#34727a">
+ <div class="eyebrow">ON-CHAIN HOLDERS</div><div style="font-size:12px;color:var(--muted);margin-top:5px">HOT holders · Ethereum</div>
+ <div id="holderCount" style="font-size:clamp(23px,3vw,34px);font-weight:800;letter-spacing:-.04em;margin:8px 0 2px">Loading…</div>
+ <div id="holderUpdated" class="muted" style="font-size:10px">Blockscout data</div>
+ <a href="https://eth.blockscout.com/token/0x6c6EE5e31d828De241282B9606C8e98Ea48526E2" target="_blank" rel="noopener" style="display:inline-block;color:var(--cyan);font-size:10px;margin-top:8px">View on Ethereum explorer ↗</a>
+</section>
+<section class="panel span3 glance-card" style="background:linear-gradient(145deg,#243d58,#192c48);border-color:#496b91">
+ <div class="eyebrow">MARKET SNAPSHOT</div><div style="font-size:12px;color:var(--muted);margin-top:5px">Tracked HOT trading pairs</div>
+ <div id="marketCount" style="font-size:clamp(23px,3vw,34px);font-weight:800;letter-spacing:-.04em;margin:8px 0 2px">Loading…</div>
+ <div id="marketUpdated" class="muted" style="font-size:10px">CoinGecko markets</div>
+ <a href="https://www.coingecko.com/en/coins/holo#markets" target="_blank" rel="noopener" style="display:inline-block;color:var(--cyan);font-size:10px;margin-top:8px">All HOT markets ↗</a>
+</section>
+<section class="panel span3 glance-card" style="background:linear-gradient(145deg,#344354,#203447);border-color:#657b91">
+ <div class="eyebrow">MY WATCHLIST</div><div style="font-size:12px;color:var(--muted);margin-top:5px">Wallet cards saved here</div>
+ <div id="walletCount" style="font-size:clamp(23px,3vw,34px);font-weight:800;letter-spacing:-.04em;margin:8px 0 2px">0</div>
+ <div class="muted" style="font-size:10px">Watch-only · no wallet connection</div>
+ <a href="#walletPanel" style="display:inline-block;color:var(--cyan);font-size:10px;margin-top:8px">Manage wallets ↓</a>
+</section>
+<section class="panel span8">
+ <div class="panelhead"><div><div class="eyebrow">MARKET WATCH / ERC-20</div><h2>Holo Token (HOT) · Spot Price</h2></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+ <label for="currency" class="muted" style="font-size:11px">Currency</label>
+ <select id="currency" aria-label="Select price currency" style="background:#285158;color:var(--txt);border:1px solid #4b7c82;border-radius:9px;padding:8px 10px;font:inherit;font-size:12px">
+  <option value="eur" selected>EUR (€)</option><option value="usd">USD ($)</option><option value="btc">BTC (₿)</option>
+ </select>
+ <button id="refreshPrice">↻ Refresh Price</button>
+</div></div>
+ <div class="price" id="price">Loading data…</div><div class="change" id="change">Holo Token HOT / EUR · not HoloFuel</div>
+ <div class="periods" style="margin:17px 0 5px"><button class="chip active" data-days="1">24 hours</button><button class="chip" data-days="7">7 days</button><button class="chip" data-days="30">30 days</button><button class="chip" data-days="90">90 days</button><button class="chip" data-days="365">1 year</button></div>
+ <canvas id="chart" aria-label="HOT price chart"></canvas>
+ <div class="metrics"><div class="metric"><small>MARKET CAPITALIZATION</small><b id="cap">—</b></div><div class="metric"><small>24H VOLUME</small><b id="volume">—</b></div><div class="metric"><small>LAST UPDATED</small><b id="updated">—</b></div></div>
+ <p class="muted" style="font-size:11px;margin-bottom:0">Asset: Holo Token (HOT), Ethereum ERC-20 · <a href="https://www.coingecko.com/en/coins/holo" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">CoinGecko price</a> · <a href="https://coinpaprika.com/coin/hot-holo/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">CoinPaprika price</a>. Source: CoinGecko API. Price data may be delayed or temporarily unavailable. Currency selector supports EUR, USD and BTC. This is the exchange price of HOT (Holo Token), not a HoloFuel exchange rate. Market information only; not investment advice.</p>
+</section>
+<section class="panel span4">
+ <div class="panelhead"><div><div class="eyebrow">ECOSYSTEM ACCESS</div><h2>Quick Links</h2></div></div>
+ <div class="links">
+ <a class="link" href="https://conortttttt.github.io/holo-unyt-tracker/" target="_blank" rel="noopener noreferrer"><span><strong>Holo / Unyt Tracker</strong><small>Community tracker</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://netzero.zone" target="_blank" rel="noopener noreferrer"><span><strong>Net Zero</strong><small>HoloFuel & platform</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://www.rainlang.xyz" target="_blank" rel="noopener noreferrer"><span><strong>Rainlang</strong><small>Programmable finance</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://unyt.co" target="_blank" rel="noopener noreferrer"><span><strong>Unyt</strong><small>Accounting & payments</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://www.holochain.org" target="_blank" rel="noopener noreferrer"><span><strong>Holochain</strong><small>Official technology</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://ioen.tech/" target="_blank" rel="noopener noreferrer"><span><strong>IOEN</strong><small>Internet of Energy Network</small></span><span class="arrow">↗</span></a>
+ <a class="link nht-link" href="https://neighbourhoods.network" target="_blank" rel="noopener noreferrer" aria-label="Open the official Neighbourhoods website"><span><strong>NHT / Neighbourhoods</strong><small>Official Neighbourhoods website · NHT</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://holoventures.io/" target="_blank" rel="noopener noreferrer"><span><strong>Holo Ventures</strong><small>Venture studio</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://holo.host" target="_blank" rel="noopener noreferrer"><span><strong>Holo Hosting</strong><small>HoloFuel & hosting</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="http://192.168.178.243/login" target="_blank" rel="noopener noreferrer"><span><strong>Local Login</strong><small>Only available on your home network</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://blog.holochain.org/posts/" target="_blank" rel="noopener noreferrer"><span><strong>Holochain Blog</strong><small>Official updates</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://happradar.com/" target="_blank" rel="noopener noreferrer" aria-label="Open hAppRadar, the Holochain ecosystem discovery platform"><span><strong>hAppRadar</strong><small>Discover Holochain projects & ecosystem activity</small></span><span class="arrow">↗</span></a>
+ </div>
+</section>
 
-<header>
-  <div class="brand">
-    <div class="mark">◈</div>
-    <div>
-      <h1>HOLOCHAIN COMMAND CENTER <span style="color:var(--cyan);font-size:11px;letter-spacing:.08em">9.0</span></h1>
-      <div class="sub">HOLO · HOT · HOLOFUEL · P2P ECOSYSTEM</div>
-    </div>
-  </div>
-  <div class="status">
-    <span class="dot"></span>
-    PERSONAL DASHBOARD
-    <span id="clock" style="color:var(--muted)"></span>
-  </div>
-</header>
+<section class="panel span6" id="portfolioPanel">
+ <div class="eyebrow">MY HOT PORTFOLIO</div><h2>Portfolio Tracker</h2>
+ <p class="muted" style="font-size:12px;margin:6px 0 13px">Enter your HOT balance to estimate its current market value. Your balance is saved locally in this browser.</p>
+ <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:end">
+  <label style="flex:1;min-width:170px;font-size:11px;color:var(--muted)">HOT holdings
+   <input id="hotHoldings" type="number" min="0" step="any" placeholder="e.g. 250000" style="display:block;width:100%;margin-top:5px">
+  </label>
+  <button id="savePortfolio">Save Holdings</button>
+ </div>
+ <div class="metrics" style="margin-top:15px">
+  <div class="metric"><small>ESTIMATED PORTFOLIO VALUE</small><b id="portfolioValue">—</b></div>
+  <div class="metric"><small>HOT BALANCE</small><b id="portfolioBalance">0 HOT</b></div>
+ </div>
+ <p id="portfolioStatus" class="muted" style="font-size:10px;margin-bottom:0">No balance saved yet.</p>
+</section>
+<section class="panel span6" id="alertsPanel">
+ <div class="eyebrow">PRICE WATCH / PERSONAL ALERT</div><h2>HOT Price Alerts</h2>
+ <p class="muted" style="font-size:12px;margin:6px 0 13px">Set a target in the selected currency. Alerts are checked whenever live prices refresh while this dashboard is open.</p>
+ <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
+  <label style="font-size:11px;color:var(--muted)">Alert when price
+   <select id="alertDirection" style="display:block;background:#285158;color:var(--txt);border:1px solid #4b7c82;border-radius:9px;padding:9px;margin-top:5px"><option value="above">rises above</option><option value="below">falls below</option></select>
+  </label>
+  <label style="flex:1;min-width:130px;font-size:11px;color:var(--muted)">Target (<span id="alertCurrencyLabel">EUR</span>)
+   <input id="alertTarget" type="number" min="0" step="any" placeholder="Enter target price" style="display:block;width:100%;margin-top:5px">
+  </label>
+  <button id="saveAlert">Set Alert</button>
+ </div>
+ <div id="alertList" style="margin-top:12px"></div>
+ <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">
+  <button id="enableNotifications" class="chip">Enable Browser Notifications</button>
+  <span id="alertStatus" class="muted" style="font-size:10px">In-dashboard alerts work while this page is open.</span>
+ </div>
+</section>
 
-<main class="wrap">
-  <div class="grid">
-
-    <!-- PRICE PANEL -->
-    <section class="panel span8">
-      <div class="panelhead">
-        <div>
-          <div class="eyebrow">MARKET WATCH / ERC-20</div>
-          <h2>Holo Token (HOT) · Spot Price</h2>
-        </div>
-        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
-          <label for="currency">Currency</label>
-          <select id="currency" aria-label="Select price currency">
-            <option value="eur" selected>EUR (€)</option>
-            <option value="usd">USD ($)</option>
-            <option value="btc">BTC (₿)</option>
-          </select>
-          <button id="refreshPrice" type="button">↻ Refresh</button>
-        </div>
-      </div>
-
-      <div class="price" id="price">Loading…</div>
-      <div class="change" id="change">Holo Token HOT · not HoloFuel</div>
-
-      <div class="periods">
-        <button class="chip" data-days="1">24h</button>
-        <button class="chip" data-days="7">7d</button>
-        <button class="chip active" data-days="30">30d</button>
-        <button class="chip" data-days="90">90d</button>
-        <button class="chip" data-days="365">1y</button>
-      </div>
-
-      <canvas id="chart" aria-label="HOT price chart"></canvas>
-
-      <div class="metrics">
-        <div class="metric"><small>MARKET CAP</small><b id="cap">—</b></div>
-        <div class="metric"><small>24H VOLUME</small><b id="volume">—</b></div>
-        <div class="metric"><small>LAST UPDATED</small><b id="updated">—</b></div>
-        <div class="metric"><small>SOURCE</small><b id="source">—</b></div>
-      </div>
-
-      <p class="muted" style="font-size:10px;margin:12px 0 0;line-height:1.45">
-        Asset: Holo Token (HOT), Ethereum ERC-20 ·
-        <a href="https://www.coingecko.com/en/coins/holo" target="_blank" rel="noopener" style="color:var(--cyan)">CoinGecko</a> ·
-        <a href="https://coinpaprika.com/coin/hot-holo/" target="_blank" rel="noopener" style="color:var(--cyan)">CoinPaprika</a>.
-        This is the exchange price of HOT, not a HoloFuel rate. Market information only — not investment advice.
-      </p>
-    </section>
-
-    <!-- QUICK LINKS -->
-    <section class="panel span4">
-      <div class="panelhead">
-        <div>
-          <div class="eyebrow">ECOSYSTEM ACCESS</div>
-          <h2>Quick Links</h2>
-        </div>
-      </div>
-      <div class="links">
-        <a class="link" href="https://conortttttt.github.io/holo-unyt-tracker/" target="_blank" rel="noopener"><span><strong>Holo / Unyt Tracker</strong><small>Community bridge status</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://netzero.zone" target="_blank" rel="noopener"><span><strong>Net Zero</strong><small>HoloFuel & platform</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://www.rainlang.xyz" target="_blank" rel="noopener"><span><strong>Rainlang</strong><small>Programmable finance</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://unyt.co" target="_blank" rel="noopener"><span><strong>Unyt</strong><small>Accounting & payments</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://www.holochain.org" target="_blank" rel="noopener"><span><strong>Holochain</strong><small>Official technology</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://ioen.tech/" target="_blank" rel="noopener"><span><strong>IOEN</strong><small>Internet of Energy</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://neighbourhoods.network" target="_blank" rel="noopener"><span><strong>NHT / Neighbourhoods</strong><small>Token & community</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://holoventures.io/" target="_blank" rel="noopener"><span><strong>Holo Ventures</strong><small>Venture studio</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://holo.host" target="_blank" rel="noopener"><span><strong>Holo Hosting</strong><small>HoloFuel & hosting</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://blog.holochain.org/posts/" target="_blank" rel="noopener"><span><strong>Holochain Blog</strong><small>Official updates</small></span><span class="arrow">↗</span></a>
-      </div>
-    </section>
-
-    <!-- PORTFOLIO -->
-    <section class="panel span6" id="portfolioPanel">
-      <div class="eyebrow">MY HOT PORTFOLIO</div>
-      <h2>Portfolio Tracker</h2>
-      <p class="muted" style="font-size:11px;margin:5px 0 11px">Enter your HOT balance. Saved only in this browser (localStorage).</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
-        <label style="flex:1;min-width:150px">HOT holdings
-          <input id="hotHoldings" type="number" min="0" step="any" placeholder="e.g. 250000" style="display:block;width:100%;margin-top:4px">
-        </label>
-        <button id="savePortfolio" type="button">Save</button>
-        <button id="clearPortfolio" type="button" class="chip">Clear</button>
-      </div>
-      <div class="metrics" style="margin-top:13px">
-        <div class="metric"><small>ESTIMATED VALUE</small><b id="portfolioValue">—</b></div>
-        <div class="metric"><small>HOT BALANCE</small><b id="portfolioBalance">0 HOT</b></div>
-      </div>
-      <p id="portfolioStatus" class="muted" style="font-size:10px;margin:8px 0 0">No balance saved yet.</p>
-    </section>
-
-    <!-- ALERTS -->
-    <section class="panel span6" id="alertsPanel">
-      <div class="eyebrow">PRICE WATCH</div>
-      <h2>HOT Price Alerts</h2>
-      <p class="muted" style="font-size:11px;margin:5px 0 11px">Alerts are checked while this page is open. Browser notifications optional.</p>
-      <div style="display:flex;gap:7px;align-items:end;flex-wrap:wrap">
-        <label>When price
-          <select id="alertDirection" style="display:block;margin-top:4px">
-            <option value="above">rises above</option>
-            <option value="below">falls below</option>
-          </select>
-        </label>
-        <label style="flex:1;min-width:110px">Target (<span id="alertCurrencyLabel">EUR</span>)
-          <input id="alertTarget" type="number" min="0" step="any" placeholder="Target price" style="display:block;width:100%;margin-top:4px">
-        </label>
-        <button id="saveAlert" type="button">Set Alert</button>
-      </div>
-      <div id="alertList" style="margin-top:10px"></div>
-      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px">
-        <button id="enableNotifications" type="button" class="chip">Enable Notifications</button>
-        <span id="alertStatus" class="muted" style="font-size:10px">In-page alerts work while open.</span>
-      </div>
-    </section>
-
-    <!-- BRIDGE TRACKER -->
-    <section class="panel span4" id="trackerPanel">
-      <div class="panelhead" style="margin-bottom:8px">
-        <div>
-          <div class="eyebrow">HOT BRIDGE / LIVE</div>
-          <h2>Currently Locked</h2>
-        </div>
-        <a class="chip" href="https://conortttttt.github.io/holo-unyt-tracker/" target="_blank" rel="noopener" style="text-decoration:none">Full Tracker ↗</a>
-      </div>
-      <div class="tracker-crop">
-        <iframe id="trackerFrame" src="https://conortttttt.github.io/holo-unyt-tracker/" title="HOLO / Unyt CURRENTLY LOCKED status" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      </div>
-      <div class="news-tools" style="margin-top:8px;justify-content:space-between">
-        <span class="muted" style="font-size:10px">On-chain HOT in bridge vault</span>
-        <button id="reloadTracker" type="button">↻ Refresh</button>
-      </div>
-      <p class="muted" style="font-size:10px;margin:6px 0 0">If the embed is blocked or layout changes, open the full tracker.</p>
-    </section>
-
-    <!-- NEWS -->
-    <section class="panel span8">
-      <div class="panelhead">
-        <div>
-          <div class="eyebrow">SIGNAL FEED</div>
-          <h2>News & Developments</h2>
-        </div>
-        <div class="news-tools">
-          <input id="search" placeholder="Search news…" style="min-width:140px">
-          <button id="refreshNews" type="button">↻ Refresh</button>
-        </div>
-      </div>
-      <div class="news-tools" style="margin-bottom:11px">
-        <button class="chip active" data-filter="all">All</button>
-        <button class="chip" data-filter="holochain">Holochain</button>
-        <button class="chip" data-filter="holo">Holo / HoloFuel</button>
-        <button class="chip" data-filter="hot">HOT Price</button>
-        <button class="chip" data-filter="rainlang">Rainlang</button>
-        <button class="chip" data-filter="unyt">Unyt / Net Zero</button>
-        <button class="chip" data-filter="ventures">Holo Ventures</button>
-        <button class="chip" data-filter="ioen">IOEN</button>
-      </div>
-      <div class="newslist" id="news"><div class="story">Loading news…</div></div>
-      <p class="muted" style="font-size:10px;margin:8px 0 0">Public RSS via proxy. If feeds fail, official project pages are shown as fallbacks.</p>
-    </section>
-
-    <!-- OFFICIAL CHANNELS -->
-    <section class="panel span6">
-      <div class="eyebrow">OFFICIAL CHANNELS</div>
-      <h2>Information Sources</h2>
-      <div class="links" style="margin-top:11px">
-        <a class="link" href="https://holo.host/blog/" target="_blank" rel="noopener"><span><strong>Holo Hosting Blog</strong><small>HoloFuel, hosting, migration</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://blog.holochain.org/" target="_blank" rel="noopener"><span><strong>Holochain Blog</strong><small>Technology & developer pulse</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://www.holochain.org/roadmap/" target="_blank" rel="noopener"><span><strong>Holochain Roadmap</strong><small>Releases & progress</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://holoventures.io/" target="_blank" rel="noopener"><span><strong>Holo Ventures</strong><small>Organisation & updates</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://www.ioen.tech/" target="_blank" rel="noopener"><span><strong>IOEN</strong><small>Energy verification</small></span><span class="arrow">↗</span></a>
-        <a class="link" href="https://netzero.zone/terms" target="_blank" rel="noopener"><span><strong>Net Zero Terms</strong><small>Read before transactions</small></span><span class="arrow">↗</span></a>
-      </div>
-    </section>
-
-    <!-- SECURITY -->
-    <section class="panel span6">
-      <div class="eyebrow">SECURITY · IMPORTANT</div>
-      <h2>HoloFuel & HOT</h2>
-      <p class="muted" style="font-size:12px;margin:6px 0 0">
-        The HOT-to-HoloFuel migration opened on 1 November 2026. The swap is voluntary.
-        Always verify official instructions before signing or moving tokens.
-      </p>
-      <div class="note">
-        Official domains only: <b>netzero.zone</b>, <b>holo.host</b>, <b>holochain.org</b>, <b>unyt.co</b>.
-        Never share seed phrase, private key or password. No team member will ask for them.
-      </div>
-      <p style="margin:0">
-        <a href="https://holo.host/resources/safety-reminders-holofuel-launch-hot-swap/" target="_blank" rel="noopener" style="color:var(--cyan);font-size:12px">Read the official security notice ↗</a>
-      </p>
-    </section>
-
-  </div>
-  <footer>HOLOCHAIN COMMAND CENTER · Single local HTML file · Internet required for live data · v9.0</footer>
-</main>
-
+<section class="panel span7" id="marketsPanel">
+ <div class="panelhead"><div><div class="eyebrow">EXCHANGE INTELLIGENCE</div><h2>HOT Trading Markets & Crosses</h2></div><button id="refreshMarkets">↻ Refresh Markets</button></div>
+ <div class="muted" style="font-size:11px;margin:-7px 0 10px">Exchange listings and trading pairs ranked by reported 24-hour volume. Prices are shown in each pair's quote currency.</div>
+ <div style="overflow:auto">
+  <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:480px">
+   <thead><tr style="color:var(--muted);text-align:left;border-bottom:1px solid var(--line)"><th style="padding:9px 7px">EXCHANGE</th><th>PAIR</th><th>LAST PRICE</th><th>24H VOLUME (USD)</th><th></th></tr></thead>
+   <tbody id="marketRows"><tr><td colspan="5" class="muted" style="padding:14px 7px">Loading HOT markets…</td></tr></tbody>
+  </table>
+ </div>
+ <div id="marketSource" class="muted" style="font-size:10px;margin-top:9px">Source: CoinGecko market tickers.</div>
+</section>
+<section class="panel span5" id="walletPanel">
+ <div class="panelhead"><div><div class="eyebrow">WALLET WATCHLIST</div><h2>Wallet Cards</h2></div><span class="chip">Watch-only</span></div>
+ <p class="muted" style="font-size:11px;margin:-6px 0 12px">Add public Ethereum addresses to view their HOT balances. No private keys, seed phrases or transaction permissions are requested.</p>
+ <div style="display:grid;grid-template-columns:1fr;gap:8px">
+  <input id="walletLabel" placeholder="Wallet label (e.g. Main wallet)" maxlength="28" aria-label="Wallet label">
+  <input id="walletAddress" placeholder="0x… public Ethereum address" maxlength="42" aria-label="Public Ethereum wallet address">
+  <button id="addWallet">＋ Add Wallet Card</button>
+ </div>
+ <div id="walletCards" style="display:grid;gap:9px;margin-top:13px">
+  <div class="story muted" style="font-size:11px">No wallet cards yet. Add a public address to start a watch-only card.</div>
+ </div>
+ <div class="muted" style="font-size:10px;margin-top:10px">Wallet addresses are stored locally in this browser. Balances are read from Ethereum via Blockscout.</div>
+</section>
+<section class="panel span4" id="trackerPanel">
+ <div class="panelhead" style="margin-bottom:10px">
+  <div><div class="eyebrow">HOT BRIDGE / LIVE STATUS</div><h2>CURRENTLY LOCKED</h2></div>
+  <a class="chip" href="https://conortttttt.github.io/holo-unyt-tracker/" target="_blank" rel="noopener" style="text-decoration:none">Full Tracker ↗</a>
+ </div>
+ <div class="tracker-crop" style="height:190px;overflow:hidden;position:relative;border:1px solid var(--line);border-radius:12px;background:#071014">
+  <iframe id="trackerFrame" src="https://conortttttt.github.io/holo-unyt-tracker/" title="HOLO / Unyt CURRENTLY LOCKED status" loading="lazy" referrerpolicy="no-referrer" style="position:absolute;top:-360px;left:0;width:100%;height:1250px;border:0;background:#071014"></iframe>
+ </div>
+ <div class="news-tools" style="margin-top:9px;justify-content:space-between;align-items:center">
+  <span class="muted" style="font-size:10px">On-chain HOT in bridge vault · community tracker</span>
+  <button id="reloadTracker">↻ Refresh</button>
+ </div>
+ <p class="muted" style="font-size:10px;margin:8px 0 0">Only the CURRENTLY LOCKED tile is displayed. If the tracker changes its page layout or blocks embedding, open the full tracker.</p>
+</section>
+<section class="panel span8">
+ <div class="panelhead"><div><div class="eyebrow">SIGNAL FEED / ECOSYSTEM INTELLIGENCE</div><h2>News & Developments</h2></div><div class="news-tools"><input id="search" placeholder="Search news…"><button id="refreshNews">↻ Refresh News</button></div></div>
+ <div class="news-tools" style="margin-bottom:13px"><button class="chip active" data-filter="all">All</button><button class="chip" data-filter="holochain">Holochain</button><button class="chip" data-filter="holo">Holo / HoloFuel</button><button class="chip" data-filter="hot">HOT Price</button><button class="chip" data-filter="rainlang">Rainlang</button><button class="chip" data-filter="unyt">Unyt / Net Zero</button><button class="chip" data-filter="ventures">Holo Ventures</button><button class="chip" data-filter="ioen">IOEN</button><button class="chip" data-filter="crypto">Crypto</button></div>
+ <div class="newslist" id="news"><div class="story">Loading news…</div></div>
+ <p class="muted" style="font-size:11px">News is collected from public RSS feeds. If feeds are unavailable, the panel shows clearly labelled official project pages instead of presenting them as live headlines.</p>
+</section>
+<section class="panel span6">
+ <div class="eyebrow">OFFICIAL INTELLIGENCE</div><h2>Official Information Channels</h2>
+ <div class="links" style="margin-top:13px">
+ <a class="link" href="https://holo.host/blog/" target="_blank" rel="noopener noreferrer"><span><strong>Holo Hosting Blog</strong><small>HoloFuel, hosting and migration</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://blog.holochain.org/" target="_blank" rel="noopener noreferrer"><span><strong>Holochain Blog</strong><small>Technology & Developer Pulse</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://www.holochain.org/roadmap/" target="_blank" rel="noopener noreferrer"><span><strong>Holochain Roadmap</strong><small>Releases & progress</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://holoventures.io/" target="_blank" rel="noopener noreferrer"><span><strong>Holo Ventures</strong><small>Official organisation & updates</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://www.ioen.tech/" target="_blank" rel="noopener noreferrer"><span><strong>IOEN</strong><small>Energy verification & platform</small></span><span class="arrow">↗</span></a>
+ <a class="link" href="https://netzero.zone/terms" target="_blank" rel="noopener noreferrer"><span><strong>Net Zero Terms</strong><small>Read the details before transactions</small></span><span class="arrow">↗</span></a>
+ </div>
+</section>
+<section class="panel span6">
+ <div class="eyebrow">SECURITY / IMPORTANT</div><h2>HoloFuel & HOT: Important Information</h2>
+ <p class="muted" style="font-size:13px">According to Holo's official announcement, the HOT-to-HoloFuel migration opened on 1 November 2026. The swap is voluntary. Always verify the official instructions before signing anything or moving tokens.</p>
+ <div class="note">The official security notice lists these official domains: <b>netzero.zone</b>, <b>holo.host</b>, <b>holochain.org</b> and <b>unyt.co</b>. Never share your seed phrase, private key or password. No team member should ask you for them directly.</div>
+ <p><a href="https://holo.host/resources/safety-reminders-holofuel-launch-hot-swap/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-size:12px">Read the official security notice ↗</a></p>
+</section></div><footer>HOLOCHAIN COMMAND CENTER · Single local HTML file · Live data requires internet · Watch-only wallet cards · v9.3</footer></main>
 <script>
-const $ = s => document.querySelector(s);
-let days = 30;
-let filter = 'all';
-let items = [];
-let currency = 'eur';
-let lastPrice = NaN;
-
-const currencyNames = { eur: 'EUR', usd: 'USD', btc: 'BTC' };
-
-function money(n) {
-  if (!Number.isFinite(Number(n))) return '—';
-  const v = Number(n);
-  if (currency === 'btc') {
-    return new Intl.NumberFormat('en-US', {
-      maximumFractionDigits: 10,
-      minimumFractionDigits: 0
-    }).format(v) + ' BTC';
-  }
-  return new Intl.NumberFormat(currency === 'eur' ? 'en-IE' : 'en-US', {
-    style: 'currency',
-    currency: currency.toUpperCase(),
-    maximumSignificantDigits: 6
-  }).format(v);
+const $=s=>document.querySelector(s);let days=30,filter='all',items=[],currency='eur';
+const currencyNames={eur:'EUR',usd:'USD',btc:'BTC'};
+function money(n){
+ if(!Number.isFinite(Number(n)))return '—';
+ const v=Number(n);
+ if(currency==='btc')return new Intl.NumberFormat('en-US',{maximumFractionDigits:10,minimumFractionDigits:0}).format(v)+' BTC';
+ return new Intl.NumberFormat(currency==='eur'?'en-IE':'en-US',{style:'currency',currency:currency.toUpperCase(),maximumSignificantDigits:6}).format(v);
 }
+function draw(data){window.__lastDraw=data;const dk=document.documentElement.getAttribute('data-theme')==='dark';const c=$('#chart'),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=r.width*dpr;c.height=190*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);const w=r.width,h=190,p=16; x.clearRect(0,0,w,h);if(!data||data.length<2){x.fillStyle=dk?'#a9c0cf':'#3f5666';x.font='12px system-ui';x.fillText('No price history available',p,35);return}
+const vals=data.map(a=>a[1]),min=Math.min(...vals),max=Math.max(...vals),range=max-min||1,up=vals[vals.length-1]>=vals[0],col=up?(dk?'#3fd3b5':'#12907f'):(dk?'#ff8f98':'#c64e5c'),colA=up?(dk?'rgba(63,211,181,':'rgba(18,144,127,'):(dk?'rgba(255,143,152,':'rgba(198,78,92,');
+x.strokeStyle=dk?'#28485b':'#e0eaf0';x.lineWidth=1;for(let i=0;i<4;i++){let y=p+i*(h-2*p)/3;x.beginPath();x.moveTo(p,y);x.lineTo(w-p,y);x.stroke()}
+const pts=data.map((a,i)=>({x:p+i*(w-2*p)/(data.length-1),y:h-p-(a[1]-min)/range*(h-2*p)}));
+const grad=x.createLinearGradient(0,p,0,h);grad.addColorStop(0,colA+'.24)');grad.addColorStop(1,colA+'0)');x.beginPath();pts.forEach((q,i)=>i?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y));x.lineTo(pts.at(-1).x,h-p);x.lineTo(pts[0].x,h-p);x.closePath();x.fillStyle=grad;x.fill();
+x.beginPath();pts.forEach((q,i)=>i?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y));x.strokeStyle=col;x.lineWidth=2.25;x.lineJoin='round';x.stroke();const e=pts.at(-1);x.beginPath();x.arc(e.x,e.y,4,0,7);x.fillStyle=dk?'#10232f':'#fff';x.fill();x.lineWidth=2;x.strokeStyle=col;x.stroke();
+x.fillStyle=dk?'#a9c0cf':'#3f5666';x.font='11px system-ui';x.fillText(money(max),p,12);x.fillText(money(min),p,h-3)}
+async function jsonFetch(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, c =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
-  );
-}
-
-function draw(data) {
-  const c = $('#chart');
-  const r = c.getBoundingClientRect();
-  const dpr = window.devicePixelRatio || 1;
-  c.width = r.width * dpr;
-  c.height = 240 * dpr;
-  const ctx = c.getContext('2d');
-  ctx.scale(dpr, dpr);
-  const w = r.width;
-  const h = 240;
-  const p = 16;
-  ctx.clearRect(0, 0, w, h);
-
-  if (!data || data.length < 2) {
-    ctx.fillStyle = '#7a9a9c';
-    ctx.font = '12px system-ui';
-    ctx.fillText('No price history available', p, 32);
-    return;
-  }
-
-  const vals = data.map(a => a[1]);
-  const min = Math.min(...vals);
-  const max = Math.max(...vals);
-  const range = max - min || 1;
-
-  // grid
-  ctx.strokeStyle = '#1c3a40';
-  ctx.lineWidth = 1;
-  for (let i = 0; i < 4; i++) {
-    const y = p + i * (h - 2 * p) / 3;
-    ctx.beginPath();
-    ctx.moveTo(p, y);
-    ctx.lineTo(w - p, y);
-    ctx.stroke();
-  }
-
-  const pts = data.map((a, i) => ({
-    x: p + i * (w - 2 * p) / (data.length - 1),
-    y: h - p - (a[1] - min) / range * (h - 2 * p)
-  }));
-
-  // fill
-  const grad = ctx.createLinearGradient(0, p, 0, h);
-  grad.addColorStop(0, '#52e0d033');
-  grad.addColorStop(1, '#52e0d000');
-  ctx.beginPath();
-  pts.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y));
-  ctx.lineTo(pts.at(-1).x, h - p);
-  ctx.lineTo(pts[0].x, h - p);
-  ctx.closePath();
-  ctx.fillStyle = grad;
-  ctx.fill();
-
-  // line
-  ctx.beginPath();
-  pts.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y));
-  ctx.strokeStyle = '#52e0d0';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // labels
-  ctx.fillStyle = '#8ba6a9';
-  ctx.font = '10px system-ui';
-  ctx.fillText(money(max), p, 11);
-  ctx.fillText(money(min), p, h - 4);
-}
-
-async function jsonFetch(url) {
-  const r = await fetch(url, { cache: 'no-store' });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.json();
-}
-
-/* ── Portfolio ── */
+// Local portfolio and alert preferences (stored only in this browser).
 let hotBalance = Number(localStorage.getItem('holo_hot_balance') || 0);
 let priceAlerts = [];
-try {
-  priceAlerts = JSON.parse(localStorage.getItem('holo_hot_alerts') || '[]');
-} catch (e) {
-  priceAlerts = [];
+try { priceAlerts = JSON.parse(localStorage.getItem('holo_hot_alerts') || '[]'); } catch(e) { priceAlerts = []; }
+function savePortfolio(){
+ const n = Number($('#hotHoldings').value);
+ if(!Number.isFinite(n) || n < 0){ $('#portfolioStatus').textContent='Please enter a valid non-negative HOT balance.'; return; }
+ hotBalance = n;
+ localStorage.setItem('holo_hot_balance', String(n));
+ renderPortfolio();
+ $('#portfolioStatus').textContent='Holdings saved in this browser.';
+}
+function renderPortfolio(price){
+ $('#hotHoldings').value = String(hotBalance || '');
+ $('#portfolioBalance').textContent = new Intl.NumberFormat('en-US',{maximumFractionDigits:8}).format(hotBalance)+' HOT';
+ $('#portfolioValue').textContent = Number.isFinite(price) ? money(hotBalance * price) : 'Waiting for live price…';
+}
+function renderAlerts(){
+ $('#alertCurrencyLabel').textContent=currencyNames[currency];
+ $('#alertList').innerHTML = priceAlerts.length ? priceAlerts.map((a,i)=>
+  `<div class="story" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px"><span style="font-size:12px">Alert ${a.direction==='above'?'above':'below'} <b>${esc(String(a.target))} ${esc(a.currency.toUpperCase())}</b></span><button class="chip" data-remove-alert="${i}" aria-label="Remove alert">Remove</button></div>`
+ ).join('') : '<p class="muted" style="font-size:11px;margin:0">No active price alerts.</p>';
+ document.querySelectorAll('[data-remove-alert]').forEach(b=>b.onclick=()=>{
+  priceAlerts.splice(Number(b.dataset.removeAlert),1);
+  localStorage.setItem('holo_hot_alerts',JSON.stringify(priceAlerts));renderAlerts();
+ });
+}
+function setPriceAlert(){
+ const target=Number($('#alertTarget').value);
+ if(!Number.isFinite(target)||target<=0){$('#alertStatus').textContent='Enter a target price greater than zero.';return;}
+ priceAlerts.push({direction:$('#alertDirection').value,target,currency,created:Date.now()});
+ localStorage.setItem('holo_hot_alerts',JSON.stringify(priceAlerts));
+ $('#alertTarget').value='';renderAlerts();
+ $('#alertStatus').textContent=`Alert saved for ${currencyNames[currency]}. It will be checked while this dashboard is open.`;
+}
+function checkPriceAlerts(price){
+ if(!Number.isFinite(price))return;
+ const remaining=[];
+ for(const a of priceAlerts){
+  if(a.currency!==currency){remaining.push(a);continue;}
+  const hit=a.direction==='above'?price>=a.target:price<=a.target;
+  if(hit){
+   const msg=`HOT has ${a.direction==='above'?'reached or exceeded':'fallen to or below'} ${a.target} ${a.currency.toUpperCase()}. Current price: ${money(price)}.`;
+   $('#alertStatus').textContent=msg;
+   if('Notification' in window && Notification.permission==='granted'){
+    try{new Notification('Holo HOT Price Alert',{body:msg});}catch(e){}
+   }
+  }else remaining.push(a);
+ }
+ if(remaining.length!==priceAlerts.length){
+  priceAlerts=remaining;localStorage.setItem('holo_hot_alerts',JSON.stringify(priceAlerts));renderAlerts();
+ }
 }
 
-function savePortfolio() {
-  const n = Number($('#hotHoldings').value);
-  if (!Number.isFinite(n) || n < 0) {
-    $('#portfolioStatus').textContent = 'Enter a valid non-negative HOT balance.';
-    return;
+const HOT_CONTRACT='0x6c6EE5e31d828De241282B9606C8e98Ea48526E2';
+const ETH_BLOCKSCOUT='https://eth.blockscout.com/api/v2';
+let currentHotPrice=NaN;
+let watchWallets=[];
+try{watchWallets=JSON.parse(localStorage.getItem('holo_watch_wallets')||'[]');if(!Array.isArray(watchWallets))watchWallets=[];}catch(e){watchWallets=[];}
+
+function updateSwapCountdown(){
+ const target=Date.UTC(2027,4,1,0,0,0),now=Date.now(),diff=target-now;
+ const el=$('#swapCountdown'),sub=$('#swapCountdownSub');
+ if(diff<=0){el.textContent='Milestone reached';sub.textContent='The minimum six-month point has passed. Check official notices for any actual closing date.';return;}
+ const days=Math.floor(diff/86400000),hours=Math.floor((diff%86400000)/3600000),mins=Math.floor((diff%3600000)/60000),secs=Math.floor((diff%60000)/1000);
+ el.textContent=`${days}d ${String(hours).padStart(2,'0')}h ${String(mins).padStart(2,'0')}m ${String(secs).padStart(2,'0')}s`;
+ sub.textContent='Until 1 May 2027 · minimum-window milestone only';
+}
+async function loadHolderCount(){
+ const el=$('#holderCount'),updated=$('#holderUpdated');
+ try{
+  const data=await jsonFetch(`${ETH_BLOCKSCOUT}/tokens/${HOT_CONTRACT}`);
+  const n=Number(data.holders_count);
+  if(!Number.isFinite(n))throw Error('Holder count unavailable');
+  el.textContent=new Intl.NumberFormat('en-US').format(n);
+  updated.textContent='Ethereum · updated '+new Date().toLocaleTimeString('en-GB');
+ }catch(e){el.textContent='Unavailable';updated.textContent='Blockscout could not be reached';}
+}
+function fmtMarketVolume(v){return Number.isFinite(Number(v))?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2}).format(Number(v)):'—';}
+function fmtPairPrice(v){if(!Number.isFinite(Number(v)))return '—';return new Intl.NumberFormat('en-US',{maximumSignificantDigits:7}).format(Number(v));}
+async function loadMarkets(){
+ const body=$('#marketRows'),count=$('#marketCount'),updated=$('#marketUpdated'),source=$('#marketSource');
+ body.innerHTML='<tr><td colspan="5" class="muted" style="padding:14px 7px">Loading HOT markets…</td></tr>';
+ try{
+  const data=await jsonFetch('https://api.coingecko.com/api/v3/coins/holotoken/tickers?order=volume_desc&depth=true&page=1');
+  const tickers=(data.tickers||[]).filter(t=>t.market&&t.market.name&&t.base&&t.target)
+   .sort((a,b)=>(Number(b.converted_volume?.usd)||0)-(Number(a.converted_volume?.usd)||0)).slice(0,12);
+  if(!tickers.length)throw Error('No exchange tickers');
+  body.innerHTML=tickers.map(t=>{
+   const name=esc(t.market.name),pair=esc(`${t.base}/${t.target}`),price=fmtPairPrice(t.last),vol=fmtMarketVolume(t.converted_volume?.usd);
+   const href=t.trade_url&&/^https?:\/\//i.test(t.trade_url)?t.trade_url:'https://www.coingecko.com/en/coins/holo#markets';
+   return `<tr class="market-row"><td>${name}</td><td><b>${pair}</b></td><td>${price} ${esc(t.target)}</td><td>${vol}</td><td><a href="${esc(href)}" target="_blank" rel="noopener">Trade ↗</a></td></tr>`;
+  }).join('');
+  count.textContent=String(tickers.length);
+  updated.textContent='Exchange tickers · '+new Date().toLocaleTimeString('en-GB');
+  source.textContent='Source: CoinGecko exchange tickers · 24h volume converted to USD.';
+ }catch(e){
+  try{
+   const data=await jsonFetch(`https://api.geckoterminal.com/api/v2/networks/eth/tokens/${HOT_CONTRACT}/pools?page=1`);
+   const pools=(data.data||[]).slice(0,10);
+   if(!pools.length)throw Error('No DEX pools');
+   body.innerHTML=pools.map(p=>{
+    const a=p.attributes||{},name=esc(a.name||'Ethereum DEX pool'),price=fmtPairPrice(a.base_token_price_usd),vol=fmtMarketVolume(a.volume_usd?.h24);
+    const href=`https://www.geckoterminal.com/eth/pools/${encodeURIComponent(a.address||'')}`;
+    return `<tr class="market-row"><td>DEX · ${name}</td><td><b>HOT pool</b></td><td>${price} USD</td><td>${vol}</td><td><a href="${href}" target="_blank" rel="noopener">Pool ↗</a></td></tr>`;
+   }).join('');
+   count.textContent=String(pools.length);
+   updated.textContent='Ethereum DEX pools · '+new Date().toLocaleTimeString('en-GB');
+   source.textContent='Fallback source: GeckoTerminal Ethereum pools. Centralised exchange listings were unavailable.';
+  }catch(e2){
+   count.textContent='—';updated.textContent='Market data unavailable';
+   body.innerHTML='<tr><td colspan="5" class="muted" style="padding:14px 7px">Could not load market listings. Use the CoinGecko markets link to view current pairs.</td></tr>';
+   source.textContent='Market APIs may rate-limit browser requests. No market data is fabricated.';
   }
-  hotBalance = n;
-  localStorage.setItem('holo_hot_balance', String(n));
-  renderPortfolio(lastPrice);
-  $('#portfolioStatus').textContent = 'Holdings saved in this browser.';
+ }
+}
+function renderWalletCount(){$('#walletCount').textContent=String(watchWallets.length);}
+function shortAddress(a){return a.slice(0,8)+'…'+a.slice(-6);}
+function renderWalletShell(){
+ renderWalletCount();
+ const box=$('#walletCards');
+ if(!watchWallets.length){box.innerHTML='<div class="story muted" style="font-size:11px">No wallet cards yet. Add a public address to start a watch-only card.</div>';return;}
+ box.innerHTML=watchWallets.map((w,i)=>`<div class="wallet-card" id="walletCard${i}">
+  <div class="wallet-card-head"><b>${esc(w.label||'Wallet '+(i+1))}</b><button data-wallet-remove="${i}">Remove</button></div>
+  <div class="address">${esc(shortAddress(w.address))}</div>
+  <div class="balance" id="walletBalance${i}">Loading HOT…</div>
+  <div class="wallet-value" id="walletValue${i}">Reading Ethereum token balance</div>
+  <div style="margin-top:7px"><a href="https://eth.blockscout.com/address/${encodeURIComponent(w.address)}" target="_blank" rel="noopener" style="color:var(--cyan);font-size:10px;text-decoration:none">Open address in Blockscout ↗</a></div>
+ </div>`).join('');
+ document.querySelectorAll('[data-wallet-remove]').forEach(b=>b.onclick=()=>{
+  watchWallets.splice(Number(b.dataset.walletRemove),1);
+  localStorage.setItem('holo_watch_wallets',JSON.stringify(watchWallets));renderWalletShell();loadWalletBalances();
+ });
+}
+async function loadWalletBalances(){
+ for(let i=0;i<watchWallets.length;i++){
+  const w=watchWallets[i],balanceEl=$(`#walletBalance${i}`),valueEl=$(`#walletValue${i}`);
+  if(!balanceEl||!valueEl)continue;
+  try{
+   const balances=await jsonFetch(`${ETH_BLOCKSCOUT}/addresses/${w.address}/token-balances`);
+   const item=(balances||[]).find(x=>(x.token?.address_hash||'').toLowerCase()===HOT_CONTRACT.toLowerCase());
+   const amount=item?Number(item.value)/Math.pow(10,Number(item.token.decimals||18)):0;
+   balanceEl.textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(amount)+' HOT';
+   valueEl.textContent=Number.isFinite(currentHotPrice)?'Estimated value: '+money(amount*currentHotPrice):'Estimated value appears when HOT price loads';
+  }catch(e){balanceEl.textContent='Balance unavailable';valueEl.textContent='Ethereum explorer request failed or was rate-limited.';}
+ }
+}
+function addWatchWallet(){
+ const label=$('#walletLabel').value.trim()||`Wallet ${watchWallets.length+1}`;
+ const address=$('#walletAddress').value.trim();
+ if(!/^0x[a-fA-F0-9]{40}$/.test(address)){alert('Enter a valid public Ethereum address (0x followed by 40 hexadecimal characters).');return;}
+ if(watchWallets.some(w=>w.address.toLowerCase()===address.toLowerCase())){alert('This wallet is already on your watchlist.');return;}
+ watchWallets.push({label,address});
+ localStorage.setItem('holo_watch_wallets',JSON.stringify(watchWallets));
+ $('#walletLabel').value='';$('#walletAddress').value='';
+ renderWalletShell();loadWalletBalances();
 }
 
-function clearPortfolio() {
-  hotBalance = 0;
-  localStorage.removeItem('holo_hot_balance');
-  $('#hotHoldings').value = '';
-  renderPortfolio(lastPrice);
-  $('#portfolioStatus').textContent = 'Balance cleared.';
-}
-
-function renderPortfolio(price) {
-  $('#hotHoldings').value = hotBalance ? String(hotBalance) : '';
-  $('#portfolioBalance').textContent =
-    new Intl.NumberFormat('en-US', { maximumFractionDigits: 8 }).format(hotBalance) + ' HOT';
-  $('#portfolioValue').textContent =
-    Number.isFinite(price) ? money(hotBalance * price) : 'Waiting for live price…';
-}
-
-/* ── Alerts ── */
-function renderAlerts() {
-  $('#alertCurrencyLabel').textContent = currencyNames[currency];
-  if (!priceAlerts.length) {
-    $('#alertList').innerHTML = '<p class="muted" style="font-size:11px;margin:0">No active price alerts.</p>';
-    return;
-  }
-  $('#alertList').innerHTML = priceAlerts.map((a, i) =>
-    `<div class="alert-item">
-      <span>Alert ${a.direction === 'above' ? 'above' : 'below'} <b>${esc(String(a.target))} ${esc(a.currency.toUpperCase())}</b></span>
-      <button class="chip remove" data-remove-alert="${i}" type="button">Remove</button>
-    </div>`
-  ).join('');
-  document.querySelectorAll('[data-remove-alert]').forEach(b => {
-    b.onclick = () => {
-      priceAlerts.splice(Number(b.dataset.removeAlert), 1);
-      localStorage.setItem('holo_hot_alerts', JSON.stringify(priceAlerts));
-      renderAlerts();
-    };
-  });
-}
-
-function setPriceAlert() {
-  const target = Number($('#alertTarget').value);
-  if (!Number.isFinite(target) || target <= 0) {
-    $('#alertStatus').textContent = 'Enter a target price greater than zero.';
-    return;
-  }
-  priceAlerts.push({
-    direction: $('#alertDirection').value,
-    target,
-    currency,
-    created: Date.now()
-  });
-  localStorage.setItem('holo_hot_alerts', JSON.stringify(priceAlerts));
-  $('#alertTarget').value = '';
-  renderAlerts();
-  $('#alertStatus').textContent = `Alert saved for ${currencyNames[currency]}. Checked while this page is open.`;
-}
-
-function checkPriceAlerts(price) {
-  if (!Number.isFinite(price)) return;
-  const remaining = [];
-  for (const a of priceAlerts) {
-    if (a.currency !== currency) {
-      remaining.push(a);
-      continue;
+async function loadPrice(){
+ $('#price').textContent='Fetching price…';
+ $('#change').textContent=`Holo Token (HOT) / ${currencyNames[currency]} · not HoloFuel`;
+ try{
+  let priceData=null,historyData=null,source='CoinGecko';
+  try{
+   const [sp,hp]=await Promise.all([
+    jsonFetch(`https://api.coingecko.com/api/v3/simple/price?ids=holotoken&vs_currencies=eur,usd,btc&include_24hr_change=true&include_market_cap=true&include_24hr_vol=true`),
+    jsonFetch(`https://api.coingecko.com/api/v3/coins/holotoken/market_chart?vs_currency=${currency}&days=${days}`)
+   ]);
+   const coin=sp.holotoken;
+   if(!coin||!Number.isFinite(coin[currency]))throw Error('HOT price missing from market data response');
+   priceData={price:coin[currency],change:coin[currency+'_24h_change'],cap:coin[currency+'_market_cap'],vol:coin[currency+'_24h_vol']};
+   historyData=hp.prices;
+  }catch(primary){
+   source='CoinPaprika';
+   const t=await jsonFetch('https://api.coinpaprika.com/v1/tickers/hot-holo?quotes=EUR,USD,BTC');
+   const q=t.quotes?.[currency.toUpperCase()];
+   if(!q||!Number.isFinite(q.price))throw primary;
+   priceData={price:q.price,change:q.percent_change_24h,cap:q.market_cap,vol:q.volume_24h};
+   try{
+    if(currency!=='btc'){
+     const from=Math.floor(Date.now()/1000-days*86400),to=Math.floor(Date.now()/1000);
+     const hist=await jsonFetch(`https://api.coinpaprika.com/v1/tickers/hot-holo/historical?start=${from}&end=${to}&interval=1d&quote=${currency}`);
+     historyData=hist.map(v=>[new Date(v.timestamp).getTime(),v.price]);
+    }else{
+     const hist=await jsonFetch(`https://api.coingecko.com/api/v3/coins/holotoken/market_chart?vs_currency=btc&days=${days}`);
+     historyData=hist.prices;
     }
-    const hit = a.direction === 'above' ? price >= a.target : price <= a.target;
-    if (hit) {
-      const msg = `HOT has ${a.direction === 'above' ? 'reached or exceeded' : 'fallen to or below'} ${a.target} ${a.currency.toUpperCase()}. Current: ${money(price)}.`;
-      $('#alertStatus').textContent = msg;
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification('Holo HOT Price Alert', { body: msg });
-        } catch (e) {}
-      }
-    } else {
-      remaining.push(a);
-    }
+   }catch(e){historyData=[]}
   }
-  if (remaining.length !== priceAlerts.length) {
-    priceAlerts = remaining;
-    localStorage.setItem('holo_hot_alerts', JSON.stringify(priceAlerts));
-    renderAlerts();
-  }
+  $('#price').textContent=money(priceData.price);
+  const ch=Number(priceData.change)||0;
+  $('#change').textContent=`HOT / ${currencyNames[currency]} · ${ch>=0?'+':''}${ch.toFixed(2)}% in 24 hours · Source: ${source}`;
+  $('#change').style.color=ch>=0?'var(--lime)':'var(--red)';
+  $('#cap').textContent=priceData.cap?money(priceData.cap):'—';
+  $('#volume').textContent=priceData.vol?money(priceData.vol):'—';
+  $('#updated').textContent=new Date().toLocaleTimeString('en-GB');
+  currentHotPrice=priceData.price;renderPortfolio(priceData.price);checkPriceAlerts(priceData.price);renderAlerts();loadWalletBalances();
+  draw(historyData||[]);
+ }catch(e){
+  $('#price').textContent='Price unavailable';
+  $('#change').textContent=`Live ${currencyNames[currency]} market data is temporarily unavailable. Try Refresh Price or open CoinGecko.`;
+  $('#change').style.color='var(--red)';
+  $('#cap').textContent='—';$('#volume').textContent='—';$('#updated').textContent='No connection';renderPortfolio(NaN);draw([]);
+ }
 }
-
-/* ── Price ── */
-async function loadPrice() {
-  const btn = $('#refreshPrice');
-  btn.disabled = true;
-  $('#price').textContent = 'Fetching…';
-  $('#change').textContent = `Holo Token (HOT) / ${currencyNames[currency]} · not HoloFuel`;
-  $('#change').style.color = 'var(--muted)';
-
-  try {
-    let priceData = null;
-    let historyData = null;
-    let source = 'CoinGecko';
-
-    try {
-      const [sp, hp] = await Promise.all([
-        jsonFetch(`https://api.coingecko.com/api/v3/simple/price?ids=holotoken&vs_currencies=eur,usd,btc&include_24hr_change=true&include_market_cap=true&include_24hr_vol=true`),
-        jsonFetch(`https://api.coingecko.com/api/v3/coins/holotoken/market_chart?vs_currency=${currency}&days=${days}`)
-      ]);
-      const coin = sp.holotoken;
-      if (!coin || !Number.isFinite(coin[currency])) throw new Error('HOT price missing');
-      priceData = {
-        price: coin[currency],
-        change: coin[currency + '_24h_change'],
-        cap: coin[currency + '_market_cap'],
-        vol: coin[currency + '_24h_vol']
-      };
-      historyData = hp.prices;
-    } catch (primary) {
-      source = 'CoinPaprika';
-      const t = await jsonFetch('https://api.coinpaprika.com/v1/tickers/hot-holo?quotes=EUR,USD,BTC');
-      const q = t.quotes?.[currency.toUpperCase()];
-      if (!q || !Number.isFinite(q.price)) throw primary;
-      priceData = {
-        price: q.price,
-        change: q.percent_change_24h,
-        cap: q.market_cap,
-        vol: q.volume_24h
-      };
-      try {
-        if (currency !== 'btc') {
-          const from = Math.floor(Date.now() / 1000 - days * 86400);
-          const to = Math.floor(Date.now() / 1000);
-          const hist = await jsonFetch(
-            `https://api.coinpaprika.com/v1/tickers/hot-holo/historical?start=${from}&end=${to}&interval=1d&quote=${currency}`
-          );
-          historyData = hist.map(v => [new Date(v.timestamp).getTime(), v.price]);
-        } else {
-          const hist = await jsonFetch(
-            `https://api.coingecko.com/api/v3/coins/holotoken/market_chart?vs_currency=btc&days=${days}`
-          );
-          historyData = hist.prices;
-        }
-      } catch (e) {
-        historyData = [];
-      }
-    }
-
-    lastPrice = priceData.price;
-    $('#price').textContent = money(priceData.price);
-    const ch = Number(priceData.change) || 0;
-    $('#change').textContent = `HOT / ${currencyNames[currency]} · ${ch >= 0 ? '+' : ''}${ch.toFixed(2)}% (24h)`;
-    $('#change').style.color = ch >= 0 ? 'var(--lime)' : 'var(--red)';
-    $('#cap').textContent = priceData.cap ? money(priceData.cap) : '—';
-    $('#volume').textContent = priceData.vol ? money(priceData.vol) : '—';
-    $('#updated').textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    $('#source').textContent = source;
-
-    renderPortfolio(priceData.price);
-    checkPriceAlerts(priceData.price);
-    renderAlerts();
-    draw(historyData || []);
-  } catch (e) {
-    lastPrice = NaN;
-    $('#price').textContent = 'Unavailable';
-    $('#change').textContent = `Live ${currencyNames[currency]} data temporarily unavailable. Try Refresh or open CoinGecko.`;
-    $('#change').style.color = 'var(--red)';
-    $('#cap').textContent = '—';
-    $('#volume').textContent = '—';
-    $('#updated').textContent = 'No connection';
-    $('#source').textContent = '—';
-    renderPortfolio(NaN);
-    draw([]);
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-/* ── News ── */
-const feeds = [
-  ['holochain', 'Holochain', 'https://news.google.com/rss/search?q=site%3Ablog.holochain.org&hl=en-US&gl=US&ceid=US:en'],
-  ['holo', 'Holo / HoloFuel', 'https://news.google.com/rss/search?q=site%3Aholo.host%2Fblog+OR+HoloFuel&hl=en-US&gl=US&ceid=US:en'],
-  ['hot', 'HOT Price', 'https://news.google.com/rss/search?q=Holo+HOT+token&hl=en-US&gl=US&ceid=US:en'],
-  ['rainlang', 'Rainlang', 'https://news.google.com/rss/search?q=Rainlang&hl=en-US&gl=US&ceid=US:en'],
-  ['unyt', 'Unyt / Net Zero', 'https://news.google.com/rss/search?q=Unyt+OR+%22Net+Zero%22+HoloFuel&hl=en-US&gl=US&ceid=US:en'],
-  ['ventures', 'Holo Ventures', 'https://news.google.com/rss/search?q=%22Holo+Ventures%22+OR+site%3Aholoventures.io&hl=en-US&gl=US&ceid=US:en'],
-  ['ioen', 'IOEN', 'https://news.google.com/rss/search?q=IOEN+OR+%22Internet+of+Energy+Network%22&hl=en-US&gl=US&ceid=US:en']
+const feeds=[
+['holochain','Holochain','https://news.google.com/rss/search?q=site%3Ablog.holochain.org&hl=en-US&gl=US&ceid=US:en'],
+['holo','Holo / HoloFuel','https://news.google.com/rss/search?q=site%3Aholo.host%2Fblog+OR+HoloFuel&hl=en-US&gl=US&ceid=US:en'],
+['hot','HOT Price','https://news.google.com/rss/search?q=Holo+HOT+token&hl=en-US&gl=US&ceid=US:en'],
+['rainlang','Rainlang','https://news.google.com/rss/search?q=Rainlang&hl=en-US&gl=US&ceid=US:en'],
+['unyt','Unyt / Net Zero','https://news.google.com/rss/search?q=Unyt+OR+%22Net+Zero%22+HoloFuel&hl=en-US&gl=US&ceid=US:en'],
+['ventures','Holo Ventures','https://news.google.com/rss/search?q=%22Holo+Ventures%22+OR+site%3Aholoventures.io&hl=en-US&gl=US&ceid=US:en'],
+['ioen','IOEN','https://news.google.com/rss/search?q=IOEN+OR+%22Internet+of+Energy+Network%22&hl=en-US&gl=US&ceid=US:en'],
+['crypto','Cointelegraph','https://cointelegraph.com/rss'],
+['crypto','CoinDesk','https://www.coindesk.com/arc/outboundfeeds/rss/']
 ];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadNews(){const box=$('#news');box.innerHTML='<div class="story">Loading news…</div>';let all=[];for(const [key,label,url] of feeds){try{let proxy='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url);let j=await fetch(proxy).then(r=>r.json());(j.items||[]).slice(0,key==='crypto'?4:8).forEach(a=>all.push({key,label,title:a.title,link:a.link,date:a.pubDate,desc:(a.description||'').replace(/<[^>]*>/g,' ').slice(0,230)}))}catch(e){}}
+if(!all.length){all=[
+{key:'ventures',label:'Holo Ventures',title:'Holochain Foundation Establishes Holo Ventures',link:'https://blog.holochain.org/holochain-foundation-establishes-holo-ventures-names-cameron-burgess-executive-director/',date:'Official article · 30 Jul 2026',desc:'Official announcement establishing Holo Ventures to lead commercial activity across the Holochain ecosystem.'},
+{key:'ioen',label:'IOEN',title:'IOEN — Official Updates and Platform Information',link:'https://www.ioen.tech/',date:'Official source',desc:'Updates about renewable energy verification, digital MRV and the IOEN infrastructure.'},
+{key:'holochain',label:'Holochain',title:'Holochain Blog — Latest Posts',link:'https://blog.holochain.org/posts/',date:'Official source',desc:'Developer Pulse, releases and ecosystem updates.'},
+{key:'holo',label:'Holo / HoloFuel',title:'Holo Hosting Blog',link:'https://holo.host/blog/',date:'Official source',desc:'Official updates about HoloFuel, hosting and the ecosystem.'},
+{key:'crypto',label:'Crypto',title:'CoinGecko — Crypto Market Overview',link:'https://www.coingecko.com/',date:'Market overview',desc:'Live prices and market data for the wider crypto market.'}
+]}
+items=all.sort((a,b)=>{const da=Date.parse(a.date)||0,db=Date.parse(b.date)||0;return db-da});renderNews()}
+function renderNews(){let q=$('#search').value.toLowerCase();let a=items.filter(i=>(filter==='all'||i.key===filter)&&(`${i.title} ${i.desc} ${i.label}`).toLowerCase().includes(q));$('#news').innerHTML=a.length?a.map(i=>`<article class="story"><span class="tag">${esc(i.label.toUpperCase())} · ${esc(i.date||'')}</span><div><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title||'Untitled')} ↗</a></div><p>${esc(i.desc||'Open the article for more information.')}</p></article>`).join(''):'<div class="story">No news found for this filter.</div>'}
+document.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-days]').forEach(x=>x.classList.remove('active'));b.classList.add('active');days=+b.dataset.days;loadPrice()});
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;renderNews()});
+$('#refreshPrice').onclick=loadPrice;
+$('#savePortfolio').onclick=savePortfolio;
+$('#refreshMarkets').onclick=loadMarkets;
+$('#addWallet').onclick=addWatchWallet;
+renderWalletShell();
+updateSwapCountdown();setInterval(updateSwapCountdown,1000);
+loadHolderCount();loadMarkets();loadWalletBalances();
+setInterval(loadHolderCount,300000);setInterval(loadMarkets,300000);setInterval(loadWalletBalances,300000);
 
-async function loadNews() {
-  const box = $('#news');
-  box.innerHTML = '<div class="story">Loading news…</div>';
-  let all = [];
-
-  for (const [key, label, url] of feeds) {
-    try {
-      const proxy = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(url);
-      const j = await fetch(proxy).then(r => r.json());
-      (j.items || []).slice(0, 6).forEach(a => {
-        all.push({
-          key,
-          label,
-          title: a.title,
-          link: a.link,
-          date: a.pubDate,
-          desc: (a.description || '').replace(/<[^>]*>/g, ' ').slice(0, 200)
-        });
-      });
-    } catch (e) {}
-  }
-
-  if (!all.length) {
-    all = [
-      {
-        key: 'ventures',
-        label: 'Holo Ventures',
-        title: 'Holochain Foundation Establishes Holo Ventures',
-        link: 'https://blog.holochain.org/holochain-foundation-establishes-holo-ventures-names-cameron-burgess-executive-director/',
-        date: 'Official · 30 Jul 2026',
-        desc: 'Official announcement establishing Holo Ventures to lead commercial activity across the Holochain ecosystem.'
-      },
-      {
-        key: 'ioen',
-        label: 'IOEN',
-        title: 'IOEN — Official Platform',
-        link: 'https://www.ioen.tech/',
-        date: 'Official source',
-        desc: 'Renewable energy verification, digital MRV and IOEN infrastructure.'
-      },
-      {
-        key: 'holochain',
-        label: 'Holochain',
-        title: 'Holochain Blog — Latest Posts',
-        link: 'https://blog.holochain.org/posts/',
-        date: 'Official source',
-        desc: 'Developer Pulse, releases and ecosystem updates.'
-      },
-      {
-        key: 'holo',
-        label: 'Holo / HoloFuel',
-        title: 'Holo Hosting Blog',
-        link: 'https://holo.host/blog/',
-        date: 'Official source',
-        desc: 'Official updates about HoloFuel, hosting and the ecosystem.'
-      }
-    ];
-  }
-
-  items = all.sort((a, b) => {
-    const da = Date.parse(a.date) || 0;
-    const db = Date.parse(b.date) || 0;
-    return db - da;
-  });
-  renderNews();
-}
-
-function renderNews() {
-  const q = $('#search').value.toLowerCase();
-  const a = items.filter(i =>
-    (filter === 'all' || i.key === filter) &&
-    (`${i.title} ${i.desc} ${i.label}`).toLowerCase().includes(q)
-  );
-  $('#news').innerHTML = a.length
-    ? a.map(i =>
-        `<article class="story">
-          <span class="tag">${esc(i.label.toUpperCase())} · ${esc(i.date || '')}</span>
-          <div><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title || 'Untitled')} ↗</a></div>
-          <p>${esc(i.desc || 'Open the article for more information.')}</p>
-        </article>`
-      ).join('')
-    : '<div class="story">No news found for this filter.</div>';
-}
-
-/* ── Events ── */
-document.querySelectorAll('[data-days]').forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll('[data-days]').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    days = +b.dataset.days;
-    loadPrice();
-  };
-});
-
-document.querySelectorAll('[data-filter]').forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll('[data-filter]').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    filter = b.dataset.filter;
-    renderNews();
-  };
-});
-
-$('#refreshPrice').onclick = loadPrice;
-$('#savePortfolio').onclick = savePortfolio;
-$('#clearPortfolio').onclick = clearPortfolio;
-$('#saveAlert').onclick = setPriceAlert;
-
-$('#enableNotifications').onclick = async () => {
-  if (!('Notification' in window)) {
-    $('#alertStatus').textContent = 'Browser notifications not supported. In-page alerts still work.';
-    return;
-  }
-  try {
-    const permission = await Notification.requestPermission();
-    $('#alertStatus').textContent =
-      permission === 'granted'
-        ? 'Browser notifications enabled.'
-        : 'Notifications not enabled; in-page alerts remain active.';
-  } catch (e) {
-    $('#alertStatus').textContent = 'Could not request notification permission.';
-  }
+$('#saveAlert').onclick=setPriceAlert;
+$('#enableNotifications').onclick=async()=>{
+ if(!('Notification' in window)){ $('#alertStatus').textContent='Browser notifications are not supported here. In-dashboard alerts still work.';return; }
+ try{
+  const permission=await Notification.requestPermission();
+  $('#alertStatus').textContent=permission==='granted'?'Browser notifications enabled.':'Notifications were not enabled; in-dashboard alerts remain active.';
+ }catch(e){$('#alertStatus').textContent='Could not request notification permission in this browser.';}
 };
+renderPortfolio(NaN);renderAlerts();$('#currency').addEventListener('change',e=>{currency=e.target.value;renderAlerts();loadPrice()});$('#refreshNews').onclick=loadNews;$('#search').oninput=renderNews;
+$('#reloadTracker').onclick=()=>{const f=$('#trackerFrame');f.src='https://conortttttt.github.io/holo-unyt-tracker/?refresh='+Date.now()};
+function clock(){$('#clock').textContent=new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}clock();setInterval(clock,30000);
 
-$('#currency').addEventListener('change', e => {
-  currency = e.target.value;
-  renderAlerts();
-  loadPrice();
-});
 
-$('#refreshNews').onclick = loadNews;
-$('#search').oninput = renderNews;
 
-$('#reloadTracker').onclick = () => {
-  const f = $('#trackerFrame');
-  f.src = 'https://conortttttt.github.io/holo-unyt-tracker/?refresh=' + Date.now();
-};
-
-function clock() {
-  $('#clock').textContent = new Date().toLocaleString('en-GB', {
-    dateStyle: 'medium',
-    timeStyle: 'short'
-  });
+const tickerFeeds=[
+ ['c','Cointelegraph','https://cointelegraph.com/rss'],
+ ['h','Holochain Blog','https://blog.holochain.org/rss/'],
+ ['c','CoinDesk','https://www.coindesk.com/arc/outboundfeeds/rss/'],
+ ['h','Holochain','https://news.google.com/rss/search?q=Holochain+OR+HoloFuel+OR+%22Holo+Hosting%22&hl=en-US&gl=US&ceid=US:en'],
+ ['c','Decrypt','https://decrypt.co/feed']
+];
+async function loadTicker(){
+ const track=$('#tickerTrack');let lists=[];
+ for(const [k,label,url] of tickerFeeds){
+  let arr=[];
+  try{const j=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url)).then(r=>r.json());arr=(j.items||[]).slice(0,6).map(a=>({k,label,title:(a.title||'').replace(/\s+/g,' ').trim(),link:a.link}))}catch(e){}
+  lists.push(arr);
+ }
+ let out=[];const n=Math.max(0,...lists.map(l=>l.length));
+ for(let i=0;i<n;i++)lists.forEach(l=>{if(l[i])out.push(l[i])});
+ if(!out.length)out=[
+  {k:'h',label:'Holochain',title:'Official source: Holochain Blog',link:'https://blog.holochain.org/posts/'},
+  {k:'c',label:'Crypto',title:'Official source: CoinGecko market overview',link:'https://www.coingecko.com/'},
+  {k:'h',label:'Holo',title:'Official source: Holo Hosting Blog',link:'https://holo.host/blog/'},
+  {k:'c',label:'Crypto',title:'Official source: HOT markets on CoinGecko',link:'https://www.coingecko.com/en/coins/holo#markets'}
+ ];
+ const html=out.map(i=>`<a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer"><b class="tk-${i.k}">${esc(i.label)}</b>${esc(i.title||'Untitled')}</a>`).join('');
+ track.innerHTML=html+html;
+ track.style.animationDuration=Math.max(60,out.length*7)+'s';
 }
-clock();
-setInterval(clock, 30000);
+$('#tickerRefresh').onclick=loadTicker;
 
-renderPortfolio(NaN);
-renderAlerts();
-loadPrice();
-loadNews();
-setInterval(loadPrice, 60000);
-setInterval(loadNews, 600000);
-
-window.addEventListener('resize', () => {
-  // redraw chart with last known data is complex; simple refresh on next price load is fine
-});
-</script>
-</body>
-</html>
+function syncTheme(){const t=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===t)))}
+function setTheme(t){if(t==='dark')document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('hcc-theme',t)}catch(e){}syncTheme();draw(window.__lastDraw||[])}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
+syncTheme();
+loadTicker();setInterval(loadTicker,600000);
+loadPrice();loadNews();setInterval(loadPrice,60000);setInterval(loadNews,600000);window.addEventListener('resize',()=>{});
+</script></body></html>
