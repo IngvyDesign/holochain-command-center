@@ -515,6 +515,12 @@ main input#includeWalletBalances{min-width:16px;width:16px;min-height:16px;heigh
 #ecosystemUpdatesPanel .story{font-size:13px;overflow-wrap:anywhere}
 @media(max-width:1000px){#ecosystemUpdatesPanel .ecosystem-updates{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#ecosystemUpdatesPanel .ecosystem-updates{grid-template-columns:1fr}}
+
+#whatsNewPanel{border-color:#e2a329;box-shadow:0 0 0 1px rgba(226,163,41,.25)}
+#whatsNewPanel .latest-additions{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+#whatsNewPanel .latest-additions+ul{font-size:15px;line-height:1.55}
+#whatsNewPanel .whatsnew-history{margin-top:12px}
+#whatsNewPanel .whatsnew-history summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--ink)}
 </style><script>try{if(localStorage.getItem("hcc-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script></head>
 <body>
 <div class="top-news" role="region" aria-label="Holochain ecosystem news ticker"><div class="top-news-label">NEWS<span>ECOSYSTEM</span></div><div class="ticker-window"><div class="ticker-track" id="tickerTrack"><a href="https://blog.holochain.org/posts/" target="_blank" rel="noopener noreferrer">Loading headlines…</a></div></div><button class="ticker-refresh" id="tickerRefresh" aria-label="Refresh news ticker" title="Refresh news ticker">↻</button></div>
@@ -546,6 +552,28 @@ main input#includeWalletBalances{min-width:16px;width:16px;min-height:16px;heigh
  <div id="walletCount" style="font-size:clamp(23px,3vw,34px);font-weight:800;letter-spacing:-.04em;margin:8px 0 2px">0</div>
  <div class="muted" style="font-size:10px">Watch-only · no wallet connection</div>
  <a href="#walletPanel" style="display:inline-block;color:var(--cyan);font-size:10px;margin-top:8px">Manage wallets ↓</a>
+</section>
+<section class="panel span12" id="whatsNewPanel" data-panel="6">
+ <div class="eyebrow">UPDATES</div><h2>What's New</h2>
+ <p class="whatsnew-label latest-additions">Latest additions</p>
+ <ul>
+  <li>The <a href="ecosystem-directory.html">Ecosystem Directory</a> now lists 165 projects. The latest update adds 8 projects and tools: Attnom Synapse, hctk, Holochain Telegram bot, Āhau v2, Flowsta Community Node, holochain-moq, DART and Blind Mailbox Chat.</li>
+  <li><a href="#ecosystemUpdatesPanel">Ecosystem Updates</a> now includes the Attnom Synapse v2.0 release and a sneak peek of Agreements &amp; Teams in Flowsta Vault 2.0.</li>
+ </ul>
+ <details class="whatsnew-history"><summary>Earlier changes</summary>
+ <p class="whatsnew-label">Version 9.4, compared with public version 9.3</p>
+ <ul>
+  <li>The bridge panel shows one locked HOT figure and its change between readings.</li>
+  <li>Ecosystem news and the ticker filter out price predictions, market-chart pages and off-topic results.</li>
+  <li>The Ecosystem Directory links directly to project websites and repositories where found, and now includes rrrar.au.</li>
+  <li>The portfolio includes balances from saved wallet cards, and local data can be exported and restored.</li>
+  <li>The dashboard is labelled as a community dashboard, with one merged links list, clearer alert text and visual improvements. The local login link was removed.</li>
+ </ul>
+ <p class="whatsnew-label">Added shortly before 9.4</p>
+ <ul>
+  <li><a href="ecosystem-directory.html">Ecosystem Directory</a> and the on-chain HOT holder count.</li>
+ </ul>
+ </details>
 </section>
 <section class="panel span12" id="pricePanel" data-panel="5">
  <div class="panelhead"><div><div class="eyebrow">MARKET WATCH / ERC-20</div><h2>Holo Token (HOT) · Spot Price</h2></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -676,7 +704,7 @@ main input#includeWalletBalances{min-width:16px;width:16px;min-height:16px;heigh
   <article class="story"><a href="https://github.com/rainlanguage/raindex.deploy/releases/tag/sol-v0.1.18" target="_blank" rel="noopener noreferrer">Raindex sol-v0.1.18 ↗</a><p><time datetime="2026-11-19">19 Nov 2026</time> · Rainlang on GitHub</p></article>
  </div>
 </section>
-<section class="panel span6" id="backupPanel" data-panel="8">
+<section class="panel span12" id="backupPanel" data-panel="8">
  <div class="eyebrow">LOCAL DATA</div><h2>Backup &amp; Restore</h2>
  <p class="muted" style="font-size:12px;margin:6px 0 13px">Save your portfolio, price alerts and wallet cards to a file, or restore them in another browser. The backup contains your public wallet addresses. Never share private keys or seed phrases.</p>
  <div class="backup-actions">
@@ -693,26 +721,6 @@ main input#includeWalletBalances{min-width:16px;width:16px;min-height:16px;heigh
   </div>
  </div>
  <p id="backupStatus" class="muted" role="status" aria-live="polite"></p>
-</section>
-<section class="panel span6" id="whatsNewPanel" data-panel="6">
- <div class="eyebrow">UPDATES</div><h2>What's New</h2>
- <p class="whatsnew-label">Latest additions</p>
- <ul>
-  <li>The <a href="ecosystem-directory.html">Ecosystem Directory</a> now lists 165 projects. The latest update adds 8 projects and tools: Attnom Synapse, hctk, Holochain Telegram bot, Āhau v2, Flowsta Community Node, holochain-moq, DART and Blind Mailbox Chat.</li>
-  <li><a href="#ecosystemUpdatesPanel">Ecosystem Updates</a> now includes the Attnom Synapse v2.0 release and a sneak peek of Agreements &amp; Teams in Flowsta Vault 2.0.</li>
- </ul>
- <p class="whatsnew-label">Version 9.4, compared with public version 9.3</p>
- <ul>
-  <li>The bridge panel shows one locked HOT figure and its change between readings.</li>
-  <li>Ecosystem news and the ticker filter out price predictions, market-chart pages and off-topic results.</li>
-  <li>The Ecosystem Directory links directly to project websites and repositories where found, and now includes rrrar.au.</li>
-  <li>The portfolio includes balances from saved wallet cards, and local data can be exported and restored.</li>
-  <li>The dashboard is labelled as a community dashboard, with one merged links list, clearer alert text and visual improvements. The local login link was removed.</li>
- </ul>
- <p class="whatsnew-label">Added shortly before 9.4</p>
- <ul>
-  <li><a href="ecosystem-directory.html">Ecosystem Directory</a> and the on-chain HOT holder count.</li>
- </ul>
 </section>
 <section class="panel span12" id="securityPanel" data-panel="14">
  <div class="eyebrow">SECURITY / IMPORTANT</div><h2>HoloFuel & HOT: Important Information</h2>
