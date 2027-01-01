@@ -528,6 +528,42 @@ main input#includeWalletBalances{min-width:16px;width:16px;min-height:16px;heigh
 <nav class="site-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Command Center</a><a href="ecosystem-directory.html">Ecosystem Directory ↗</a><a href="https://github.com/IngvyDesign/holochain-command-center" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></nav>
 <style>.site-nav{display:flex;gap:10px;justify-content:center;padding:10px 18px;background:rgba(255,255,255,.72);border-bottom:1px solid #d5e3e9}.site-nav a{display:inline-block;padding:8px 14px;border:1px solid #cbdde5;border-radius:999px;color:#1d6268;text-decoration:none;font-size:12px;font-weight:750;background:#f7fbfc}.site-nav a[aria-current="page"]{background:#0b6e74;color:#fff;border-color:#0b6e74}:root[data-theme="dark"] .site-nav{background:#10232f;border-color:#2a4a5c}:root[data-theme="dark"] .site-nav a{background:#1a3547;color:#dcecf4;border-color:#34566b}:root[data-theme="dark"] .site-nav a[aria-current="page"]{background:#2cc5bf;color:#06161f;border-color:#2cc5bf}</style>
 <main class="wrap"><div class="grid">
+<section class="panel span12" id="ecosystemUpdatesPanel" data-panel="12" aria-labelledby="ecosystemUpdatesTitle">
+ <div class="panelhead"><div><div class="eyebrow">ANNOUNCEMENTS / RELEASES</div><h2 id="ecosystemUpdatesTitle">Ecosystem Updates</h2></div></div>
+ <div class="ecosystem-updates">
+  <article class="story"><a href="https://x.com/WeAreFlowsta/status/2138842552610746439" target="_blank" rel="noopener noreferrer">Flowsta Vault 2.0 sneak peek: Agreements &amp; Teams ↗</a><p><time datetime="2027-01-01">1 Jan 2027</time> · Flowsta on X</p></article>
+  <article class="story"><a href="https://attnom.com/synapse" target="_blank" rel="noopener noreferrer">Attnom Synapse v2.0 ↗</a><p><time datetime="2026-12-31">31 Dec 2026</time> · Attnom</p></article>
+  <article class="story"><a href="https://www.youtube.com/watch?v=WoTm_YD1c6s" target="_blank" rel="noopener noreferrer">Beyond 2026: New Collaborators &amp; Surprises ↗</a><p><time datetime="2026-12-29">29 Dec 2026</time> · Holochain on YouTube</p></article>
+  <article class="story"><a href="https://x.com/H_O_L_O_/status/2135875617275166955" target="_blank" rel="noopener noreferrer">Coasys and HoloFuel payments for AI ↗</a><p><time datetime="2026-12-24">24 Dec 2026</time> · Holo on X</p></article>
+  <article class="story"><a href="https://github.com/holochain/holochain/releases/tag/holochain-0.7.3" target="_blank" rel="noopener noreferrer">Holochain 0.7.3 ↗</a><p><time datetime="2026-12-21">21 Dec 2026</time> · Holochain on GitHub</p></article>
+  <article class="story"><a href="https://unyt.co/blog/unyt-is-ready:-come-build-the-next-economies/" target="_blank" rel="noopener noreferrer">Unyt is Ready: Come Build the Next Economies ↗</a><p><time datetime="2026-12-18">18 Dec 2026</time> · Unyt Blog</p></article>
+  <article class="story"><a href="https://holo.host/blog/earn-holofuel-put-your-holoport-to-work-l1mPx4-KT6p/" target="_blank" rel="noopener noreferrer">Earn HoloFuel. Put your HoloPort to Work. ↗</a><p><time datetime="2026-12-04">4 Dec 2026</time> · Holo Hosting</p></article>
+  <article class="story"><a href="https://github.com/rainlanguage/raindex.deploy/releases/tag/sol-v0.1.18" target="_blank" rel="noopener noreferrer">Raindex sol-v0.1.18 ↗</a><p><time datetime="2026-11-19">19 Nov 2026</time> · Rainlang on GitHub</p></article>
+ </div>
+</section>
+<section class="panel span12" id="whatsNewPanel" data-panel="6">
+ <div class="eyebrow">UPDATES</div><h2>What's New</h2>
+ <p class="whatsnew-label latest-additions">Latest additions</p>
+ <ul>
+  <li>The <a href="ecosystem-directory.html">Ecosystem Directory</a> now lists 165 projects. The latest update adds 8 projects and tools: Attnom Synapse, hctk, Holochain Telegram bot, Āhau v2, Flowsta Community Node, holochain-moq, DART and Blind Mailbox Chat.</li>
+  <li><a href="#ecosystemUpdatesPanel">Ecosystem Updates</a> now includes the Attnom Synapse v2.0 release and a sneak peek of Agreements &amp; Teams in Flowsta Vault 2.0.</li>
+ </ul>
+ <details class="whatsnew-history"><summary>Earlier changes</summary>
+ <p class="whatsnew-label">Version 9.4, compared with public version 9.3</p>
+ <ul>
+  <li>The bridge panel shows one locked HOT figure and its change between readings.</li>
+  <li>Ecosystem news and the ticker filter out price predictions, market-chart pages and off-topic results.</li>
+  <li>The Ecosystem Directory links directly to project websites and repositories where found, and now includes rrrar.au.</li>
+  <li>The portfolio includes balances from saved wallet cards, and local data can be exported and restored.</li>
+  <li>The dashboard is labelled as a community dashboard, with one merged links list, clearer alert text and visual improvements. The local login link was removed.</li>
+ </ul>
+ <p class="whatsnew-label">Added shortly before 9.4</p>
+ <ul>
+  <li><a href="ecosystem-directory.html">Ecosystem Directory</a> and the on-chain HOT holder count.</li>
+ </ul>
+ </details>
+</section>
+
 
 <section class="panel span3 glance-card" style="background:linear-gradient(145deg,#173b56,#102a42);border-color:#3a6887" data-panel="1">
  <div class="eyebrow">HOT → HOLOFUEL</div><div style="font-size:12px;color:var(--muted);margin-top:5px">Minimum swap-window milestone</div>
@@ -552,28 +588,6 @@ main input#includeWalletBalances{min-width:16px;width:16px;min-height:16px;heigh
  <div id="walletCount" style="font-size:clamp(23px,3vw,34px);font-weight:800;letter-spacing:-.04em;margin:8px 0 2px">0</div>
  <div class="muted" style="font-size:10px">Watch-only · no wallet connection</div>
  <a href="#walletPanel" style="display:inline-block;color:var(--cyan);font-size:10px;margin-top:8px">Manage wallets ↓</a>
-</section>
-<section class="panel span12" id="whatsNewPanel" data-panel="6">
- <div class="eyebrow">UPDATES</div><h2>What's New</h2>
- <p class="whatsnew-label latest-additions">Latest additions</p>
- <ul>
-  <li>The <a href="ecosystem-directory.html">Ecosystem Directory</a> now lists 165 projects. The latest update adds 8 projects and tools: Attnom Synapse, hctk, Holochain Telegram bot, Āhau v2, Flowsta Community Node, holochain-moq, DART and Blind Mailbox Chat.</li>
-  <li><a href="#ecosystemUpdatesPanel">Ecosystem Updates</a> now includes the Attnom Synapse v2.0 release and a sneak peek of Agreements &amp; Teams in Flowsta Vault 2.0.</li>
- </ul>
- <details class="whatsnew-history"><summary>Earlier changes</summary>
- <p class="whatsnew-label">Version 9.4, compared with public version 9.3</p>
- <ul>
-  <li>The bridge panel shows one locked HOT figure and its change between readings.</li>
-  <li>Ecosystem news and the ticker filter out price predictions, market-chart pages and off-topic results.</li>
-  <li>The Ecosystem Directory links directly to project websites and repositories where found, and now includes rrrar.au.</li>
-  <li>The portfolio includes balances from saved wallet cards, and local data can be exported and restored.</li>
-  <li>The dashboard is labelled as a community dashboard, with one merged links list, clearer alert text and visual improvements. The local login link was removed.</li>
- </ul>
- <p class="whatsnew-label">Added shortly before 9.4</p>
- <ul>
-  <li><a href="ecosystem-directory.html">Ecosystem Directory</a> and the on-chain HOT holder count.</li>
- </ul>
- </details>
 </section>
 <section class="panel span12" id="pricePanel" data-panel="5">
  <div class="panelhead"><div><div class="eyebrow">MARKET WATCH / ERC-20</div><h2>Holo Token (HOT) · Spot Price</h2></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -690,19 +704,6 @@ main input#includeWalletBalances{min-width:16px;width:16px;min-height:16px;heigh
  <div class="news-tools" style="margin-bottom:13px"><button class="chip active" data-filter="all">All ecosystem</button><button class="chip" data-filter="holochain">Holochain</button><button class="chip" data-filter="holo">Holo / HoloFuel</button><button class="chip" data-filter="hot">HOT Price</button><button class="chip" data-filter="rainlang">Rainlang</button><button class="chip" data-filter="unyt">Unyt / Net Zero</button><button class="chip" data-filter="ventures">Holo Ventures</button><button class="chip" data-filter="ioen">IOEN</button><button class="chip" data-filter="crypto">Crypto</button></div>
  <div class="newslist" id="news"><div class="story">Loading news…</div></div>
  <p class="muted" style="font-size:11px">Public RSS feeds · official project links are shown when ecosystem feeds are unavailable.</p>
-</section>
-<section class="panel span12" id="ecosystemUpdatesPanel" data-panel="12" aria-labelledby="ecosystemUpdatesTitle">
- <div class="panelhead"><div><div class="eyebrow">ANNOUNCEMENTS / RELEASES</div><h2 id="ecosystemUpdatesTitle">Ecosystem Updates</h2></div></div>
- <div class="ecosystem-updates">
-  <article class="story"><a href="https://x.com/WeAreFlowsta/status/2138842552610746439" target="_blank" rel="noopener noreferrer">Flowsta Vault 2.0 sneak peek: Agreements &amp; Teams ↗</a><p><time datetime="2027-01-01">1 Jan 2027</time> · Flowsta on X</p></article>
-  <article class="story"><a href="https://attnom.com/synapse" target="_blank" rel="noopener noreferrer">Attnom Synapse v2.0 ↗</a><p><time datetime="2026-12-31">31 Dec 2026</time> · Attnom</p></article>
-  <article class="story"><a href="https://www.youtube.com/watch?v=WoTm_YD1c6s" target="_blank" rel="noopener noreferrer">Beyond 2026: New Collaborators &amp; Surprises ↗</a><p><time datetime="2026-12-29">29 Dec 2026</time> · Holochain on YouTube</p></article>
-  <article class="story"><a href="https://x.com/H_O_L_O_/status/2135875617275166955" target="_blank" rel="noopener noreferrer">Coasys and HoloFuel payments for AI ↗</a><p><time datetime="2026-12-24">24 Dec 2026</time> · Holo on X</p></article>
-  <article class="story"><a href="https://github.com/holochain/holochain/releases/tag/holochain-0.7.3" target="_blank" rel="noopener noreferrer">Holochain 0.7.3 ↗</a><p><time datetime="2026-12-21">21 Dec 2026</time> · Holochain on GitHub</p></article>
-  <article class="story"><a href="https://unyt.co/blog/unyt-is-ready:-come-build-the-next-economies/" target="_blank" rel="noopener noreferrer">Unyt is Ready: Come Build the Next Economies ↗</a><p><time datetime="2026-12-18">18 Dec 2026</time> · Unyt Blog</p></article>
-  <article class="story"><a href="https://holo.host/blog/earn-holofuel-put-your-holoport-to-work-l1mPx4-KT6p/" target="_blank" rel="noopener noreferrer">Earn HoloFuel. Put your HoloPort to Work. ↗</a><p><time datetime="2026-12-04">4 Dec 2026</time> · Holo Hosting</p></article>
-  <article class="story"><a href="https://github.com/rainlanguage/raindex.deploy/releases/tag/sol-v0.1.18" target="_blank" rel="noopener noreferrer">Raindex sol-v0.1.18 ↗</a><p><time datetime="2026-11-19">19 Nov 2026</time> · Rainlang on GitHub</p></article>
- </div>
 </section>
 <section class="panel span12" id="backupPanel" data-panel="8">
  <div class="eyebrow">LOCAL DATA</div><h2>Backup &amp; Restore</h2>
